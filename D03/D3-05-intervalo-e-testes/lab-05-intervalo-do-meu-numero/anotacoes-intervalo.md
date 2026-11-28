@@ -16,16 +16,16 @@ A largura com metade dos casos cresceu, para cada variante; a razão média foi 
 
 **1. Qual a largura do intervalo da sua métrica principal?**
 
-R: A métrica principal é o acerto geral da ação (60 casos). Nas duas variantes o intervalo de 95% tem largura de 0,25, ou 25 pontos percentuais. A linha de base acerta 58,3%, com intervalo [45,0%; 70,0%]. A variante B acerta 43,3%, com intervalo [31,7%; 56,7%].
+R: 0,25 (25 pontos) nas duas: linha de base [45,0%; 70,0%], variante B [31,7%; 56,7%].
 
 **2. Os intervalos das duas variantes se sobrepõem?**
 
-R: Sim, entre 45,0% e 56,7%, uma faixa de 11,7 pontos. Pela tabela, B parece pior: o ponto central dela fica 15 pontos abaixo, e a borda de cima de B mal passa da borda de baixo da linha de base. Mas a sobreposição sozinha não decide nada (slide 17). Quem decide é o intervalo da diferença pareada, que fica pro lab-06.
+R: Sim, entre 45,0% e 56,7%. Isso sozinho não decide nada; a comparação pela diferença fica pro lab-06.
 
 **3. Com metade dos casos, quanto a largura cresceu?**
 
-R: Com 30 casos (as linhas alternadas), a largura passou de 0,25 para 0,333 nas duas variantes, um fator de ×1,33. Isso fica perto de √2 (1,41) e longe do dobro: pra cortar a largura pela metade, eu precisaria de 4× mais casos (240), não de 2×.
+R: ×1,33 nas duas (0,25 → 0,333), perto de √2 (1,41), não do dobro.
 
 **4. O que essa largura permite afirmar ao seu cliente?**
 
-R: "Nos 60 casos de teste, o assistente na versão atual escolhe a ação certa em cerca de 58% das ordens de serviço. Com 95% de confiança, o valor real fica entre 45% e 70%. É um apoio que erra com frequência, e a decisão de parar ou bloquear continua sendo do técnico. Ainda não dá pra afirmar que a mudança testada (B, que exige duas evidências antes de mandar parar) é pior com segurança, isso depende da comparação pareada."
+R: A versão atual acerta entre 45% e 70% das ordens de serviço. Ainda não dá pra afirmar que a variante B é pior.
