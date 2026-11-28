@@ -8,8 +8,10 @@ tags:
 
 Produção pessoal fora do fluxo de entrega.
 
-## Commits (2)
+## Commits (4)
 
+- 2026-11-14 [[01b6358]] — Ignora graph.json do vault Obsidian
+- 2026-11-14 [[a5f414d]] — Adiciona vault Obsidian e gerador (extras-pessoal)
 - 2026-11-14 [[9b528e0]] — Reordena metrica primaria (acerto geral) e adapta casos ao esquema da D3
 - 2026-11-07 [[ea94603]] — Centraliza producao pessoal em extras-pessoal/ (notebooks, scripts, data)
 

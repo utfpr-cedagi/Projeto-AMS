@@ -5,6 +5,7 @@ data: 2026-11-02
 autor: Daniel A. Martinhao
 branches:
   - entrega/D02-notas-lab06
+  - entrega/D03_E01
   - main
 tags:
   - commit
@@ -14,7 +15,7 @@ tags:
 # edd48bd — Merge pull request #3 from utfpr-cedagi/entrega/D02
 
 **Data:** 2026-11-02 · **Autor:** Daniel A. Martinhao
-**Branches:** [[entrega-D02-notas-lab06]], [[main]]
+**Branches:** [[entrega-D02-notas-lab06]], [[entrega-D03_E01]], [[main]]
 **Pais:** [[7ca2126]], [[3482a9a]]
 
 Entrega D02: PEAS, formulacao por busca, agente baseline e fechamento…

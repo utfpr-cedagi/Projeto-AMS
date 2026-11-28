@@ -6,6 +6,7 @@ autor: Daniel Martinhao
 branches:
   - feature/D02_E04
   - feature/D03_E01
+  - feature/D03_E04
   - uv-setup
 tags:
   - commit
@@ -14,7 +15,7 @@ tags:
 # 8bf3cc6 — Remove plano de renomeacao ja aplicado (D2-03/04/05)
 
 **Data:** 2026-11-02 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[uv-setup]]
+**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[bab4d18]]
 
 O arquivo registrava um plano de trabalho (renomear consultas_ams.py do
