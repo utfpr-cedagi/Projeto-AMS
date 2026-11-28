@@ -11,6 +11,8 @@ raiz do repositório (não é um projeto separado) — mesmo padrão de `D02`.
 | `D3-02-descida-de-gradiente` | Descida de gradiente, à mão | em andamento (`anotacoes.md` ainda tem as 4 perguntas em branco) |
 | `D3-03-estatistica-descritiva` | Estatística descritiva | pacote extraído, ainda não iniciado |
 | `D3-04-mapa-do-espaco` | Mapa do espaço (vetores) | pacote extraído, ainda não iniciado |
+| `D3-05-intervalo-e-testes` | Intervalo do meu número | executado (`anotacoes-intervalo.md`) |
+| `D3-06-comparar-versoes` | Meu agente melhorou? (teste pareado) | executado sobre `AO1/acertos.csv` (`conclusao.md`); `teste.py` ajustado igual ao do professor; `explicacao-lab06-autor.md` é produção própria |
 
 Cada lab tem o critério de aceite e os passos completos no seu
 `enunciado.pdf` — leia-o antes de supor o formato de uma entrega.
