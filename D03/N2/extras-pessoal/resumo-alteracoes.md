@@ -149,10 +149,52 @@ foi executado e salvo pelo autor, então o diff agora inclui as saídas.
 falhou) · base AI4I r = 0,26, taxa de falha 3,4% × 26,7% nos casos ·
 torque × RPM na base r = −0,88 · ROBOT 8/18 falhas, COMPRESSOR 1/16.
 
+> O bloco "Sem commit ainda" acima (passo 4 e anotações de aula) entrou no
+> commit `10157b1` (2026-12-04), junto com a pasta `D03/N2/`.
+
+## Sem commit ainda: passo 5 (2026-12-04)
+
+`D03/AO1/03-estatistica.ipynb`, duas células novas no fim, logo abaixo do
+título **"Comparação pareada (depois do E4, anexo da N2)"**:
+
+| Célula | O que é |
+|---|---|
+| código | `comparar()` do kit: tabela de contingência, pares discordantes, teste (binomial exato) e p; `intervalo()` sobre a diferença B − A caso a caso (semente 20260901); desfecho (todo positivo / todo negativo / inclui o zero) |
+| texto (R:) | Resultado; por que o teste (p = 0,064) e o intervalo (todo negativo) parecem discordar e a leitura honesta ("evidência moderada", não "são iguais"); o poder de 59% para 15 pp; a decisão (não trocar); por que a B erra mais (8 falhas rebaixadas, 6 falsos alarmes, mas 1/16 contra 5/16 no erro grave); o limite da independência (`EstadoDaFrota`); a frase de conclusão do lab-06 |
+
+**Números para validar** (conferidos em execução de cópia, todos batem):
+tabela 21/14/5/20 · 19 discordantes (14 só A, 5 só B) · binomial exato
+p = 0,064 · diferença −15,0% · intervalo 95% [−28,3%; −1,7%] · desfecho
+"todo negativo" · poder com 60 pareados e correlação 0,40 para +15 pp: 59% ·
+alto decidido como baixo: A 5/16, B 1/16.
+
 ## Próximos passos (Fase 1)
 
-- [ ] Passo 4: correlação e causalidade (mostrar números → você escolhe o par → página)
-- [ ] Passo 5: comparação pareada (tabela, teste, intervalo da diferença, frase)
+- [x] Passo 4: correlação e causalidade (commit `10157b1`)
+- [x] Passo 5: comparação pareada (sem commit ainda)
+- [x] Passo 6 (2026-12-04): notebook executado do zero pela linha de comando
+  (`jupyter nbconvert --execute --inplace`), 9 células de código em ordem,
+  0 erros. `acertos.csv`, `casos-60.csv`, `relatorio-60.md` e `ao1.py` com
+  `git diff` vazio. `pytest` da raiz: 78 passed; `teste.py` do lab-06:
+  5 passed. Para conferir: `git diff --stat -- D03/AO1/` só deve mostrar o
+  notebook.
+- [x] Passo 7 (2026-12-04): revisão do `ams-critico`. Nada bloqueava; 9
+  correções aplicadas (texto anterior de cada célula em
+  [`backup-celulas-pre-revisao.md`](backup-celulas-pre-revisao.md)):
+
+  | # | Onde (título da seção) | O que mudou |
+  |---|---|---|
+  | 1 | As duas variantes e a latência | "ainda precisa do teste pareado… não sei ainda" → remete à seção Comparação pareada |
+  | 2 | As duas variantes e a latência | "a média fica perto do p50" → explica que um pico isolado muda a média entre execuções (exemplo: 2,9 ms, média 2,73 µs × p50 1,40 µs numa execução anterior). Sem números da execução atual, porque a latência muda a cada rodada |
+  | 3 | Comparação pareada (R:) | "No erro mais grave a B é melhor" → "nesta amostra… só 4 casos discordantes (p ≈ 0,13): indício, não conclusão" |
+  | 4 | Comparação pareada (R:) e Tamanho de amostra (R:) | Poder "perto de 59%" → "entre 55% e 59%" (55% para a piora), com a ressalva de poder pós-hoc; "explica o resultado" → "é coerente com o resultado" |
+  | 5 | Comparação pareada (R:) | Por que teste e intervalo discordam: intervalo por reamostragem com 60 casos tende a sair estreito, teste exato é conservador |
+  | 6 | Correlação e causalidade (R:) | Tirada a ligação ROBOT → falsos alarmes (só 1 dos 6 é ROBOT); fica só que a regra da B usa a variável sorteada |
+  | 7 | Correlação e causalidade (R:) | Aviso de que o r = 0,26 exige `data/raw/` (`scripts/baixar-dados.py`) |
+  | 8 | Intervalo por reamostragem (código) | Tabela agora com uma linha por variante; casos, reamostragens e semente como inteiros (a semente aparecia como 20260900) |
+  | 9 | Kit (código) | Imprime o caminho relativo `D03/D3-06-comparar-versoes/comum`, não o `C:\...` |
+
+  Reexecutado: 9 células em ordem, 0 erros, dados inalterados, 78 passed.
 - [ ] Passo 6: Restart & Run All, conferir `acertos.csv` inalterado, `pytest`
 - [ ] Passo 7: revisão do `ams-critico`
 - [ ] Passo 8: commit final da AO1 (e atualizar este resumo)
