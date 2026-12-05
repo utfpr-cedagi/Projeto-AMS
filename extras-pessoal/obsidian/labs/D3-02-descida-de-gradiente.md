@@ -2,7 +2,7 @@
 gerado: true
 disciplina: D03
 codigo: D3-02
-status: em andamento (anotacoes.md ainda tem as 4 perguntas em branco)
+status: entregue (entrega/D03_E01)
 entrega: —
 tags:
   - lab
@@ -12,7 +12,7 @@ tags:
 # D3-02 — Descida de gradiente, à mão
 
 Disciplina: [[D03]] · Pasta: `D03/D3-02-descida-de-gradiente/`
-**Status:** em andamento (anotacoes.md ainda tem as 4 perguntas em branco)
+**Status:** entregue (entrega/D03_E01)
 
 ## Arquivos
 

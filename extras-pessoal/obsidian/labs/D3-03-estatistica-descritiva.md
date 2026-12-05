@@ -2,7 +2,7 @@
 gerado: true
 disciplina: D03
 codigo: D3-03
-status: "pacote extraído, ainda não iniciado"
+status: entregue (entrega/D03_E01); o medidas.py é usado pelo notebook da AO1
 entrega: —
 tags:
   - lab
@@ -12,7 +12,7 @@ tags:
 # D3-03 — Estatística descritiva
 
 Disciplina: [[D03]] · Pasta: `D03/D3-03-estatistica-descritiva/`
-**Status:** pacote extraído, ainda não iniciado
+**Status:** entregue (entrega/D03_E01); o medidas.py é usado pelo notebook da AO1
 
 ## Arquivos
 

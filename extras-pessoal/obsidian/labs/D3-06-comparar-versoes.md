@@ -2,7 +2,7 @@
 gerado: true
 disciplina: D03
 codigo: D3-06
-status: executado sobre AO1/acertos.csv (conclusao.md); teste.py ajustado igual ao do professor; explicacao-lab06-autor.md é produção própria
+status: executado sobre AO1/acertos.csv (conclusao.md); teste.py ajustado igual ao do professor; explicacao-lab06-autor.md é produção própria; o comum/ é dependência do notebook da AO1
 entrega: —
 tags:
   - lab
@@ -12,7 +12,7 @@ tags:
 # D3-06 — Meu agente melhorou? (teste pareado)
 
 Disciplina: [[D03]] · Pasta: `D03/D3-06-comparar-versoes/`
-**Status:** executado sobre AO1/acertos.csv (conclusao.md); teste.py ajustado igual ao do professor; explicacao-lab06-autor.md é produção própria
+**Status:** executado sobre AO1/acertos.csv (conclusao.md); teste.py ajustado igual ao do professor; explicacao-lab06-autor.md é produção própria; o comum/ é dependência do notebook da AO1
 
 ## Arquivos
 

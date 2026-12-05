@@ -27,9 +27,14 @@ Disciplina: [[D03]] · Pasta: `D03/AO1/`
 - `D03/AO1/excutar-atividade-orientada-1.md`
 - `D03/AO1/relatorio-60-completo.md`
 - `D03/AO1/relatorio-60.md`
+- `D03/AO1/scripts/`
 
-## Commits (7)
+## Commits (11)
 
+- 2026-12-04 [[6be46e7]] — N2 da D3: protocolo de avaliação, conjunto de espera e agent-spec revisado
+- 2026-12-04 [[2ab9659]] — AO1 concluída: comparação pareada e revisão no notebook
+- 2026-12-04 [[10157b1]] — AO1: correlação e causalidade no notebook, executado (em andamento)
+- 2026-11-28 [[01b8de6]] — AO1: intervalo e tamanho de amostra no notebook (em andamento)
 - 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-24 [[66cf5e5]] — Corrige referências e textos da AO1 apontados na revisão
 - 2026-11-24 [[0b134ff]] — Destaca pedido do professor no FONTE.md da AO1

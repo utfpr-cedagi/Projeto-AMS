@@ -8,11 +8,13 @@ raiz do repositório (não é um projeto separado) — mesmo padrão de `D02`.
 | Pasta | Laboratório | Status |
 |---|---|---|
 | `D3-01-vetores-do-meu-dominio` | Vetores do meu domínio | entregue |
-| `D3-02-descida-de-gradiente` | Descida de gradiente, à mão | em andamento (`anotacoes.md` ainda tem as 4 perguntas em branco) |
-| `D3-03-estatistica-descritiva` | Estatística descritiva | pacote extraído, ainda não iniciado |
-| `D3-04-mapa-do-espaco` | Mapa do espaço (vetores) | pacote extraído, ainda não iniciado |
+| `D3-02-descida-de-gradiente` | Descida de gradiente, à mão | entregue (`entrega/D03_E01`) |
+| `D3-03-estatistica-descritiva` | Estatística descritiva | entregue (`entrega/D03_E01`); o `medidas.py` é usado pelo notebook da AO1 |
+| `D3-04-mapa-do-espaco` | Mapa do espaço (vetores) | entregue (`entrega/D03_E01`) |
 | `D3-05-intervalo-e-testes` | Intervalo do meu número | executado (`anotacoes-intervalo.md`) |
-| `D3-06-comparar-versoes` | Meu agente melhorou? (teste pareado) | executado sobre `AO1/acertos.csv` (`conclusao.md`); `teste.py` ajustado igual ao do professor; `explicacao-lab06-autor.md` é produção própria |
+| `D3-06-comparar-versoes` | Meu agente melhorou? (teste pareado) | executado sobre `AO1/acertos.csv` (`conclusao.md`); `teste.py` ajustado igual ao do professor; `explicacao-lab06-autor.md` é produção própria; o `comum/` é dependência do notebook da AO1 |
+| `D3-07-fechar-a-n2` | Fechar a N2 (modelo do protocolo e conferidor) | concluído: `protocolo-avaliacao.md` na raiz, `conferir-entrega.py .` com 5 ✅ (rodar com a raiz como argumento) |
+| `AO1/` + `N2/` | Atividade Orientada 1 e entrega final (N2) | AO1 concluída no `03-estatistica.ipynb` (anexo da N2); conjunto de espera e gerador em `AO1/dados/` e `AO1/scripts/`; `N2/extras-pessoal/` é apoio pessoal (plano, guia da entrega, resumo) e nunca vai para `main` |
 
 Cada lab tem o critério de aceite e os passos completos no seu
 `enunciado.pdf` — leia-o antes de supor o formato de uma entrega.

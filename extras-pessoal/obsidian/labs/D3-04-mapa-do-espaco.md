@@ -2,7 +2,7 @@
 gerado: true
 disciplina: D03
 codigo: D3-04
-status: "pacote extraído, ainda não iniciado"
+status: entregue (entrega/D03_E01)
 entrega: —
 tags:
   - lab
@@ -12,7 +12,7 @@ tags:
 # D3-04 — Mapa do espaço (vetores)
 
 Disciplina: [[D03]] · Pasta: `D03/D3-04-mapa-do-espaco/`
-**Status:** pacote extraído, ainda não iniciado
+**Status:** entregue (entrega/D03_E01)
 
 ## Arquivos
 
