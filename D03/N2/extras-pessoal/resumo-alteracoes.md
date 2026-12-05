@@ -15,6 +15,8 @@ Branch: `feature/D03_E04`. Ponto de partida: `4c11bb3` (lab-05 enxugado).
 | `dc8f4b8` | 2026-11-28 | Conclusão do lab-06 ajustada | `lab-06-comparar-versoes/conclusao.md` |
 | `5c16735` | 2026-11-28 | Vault Obsidian sincronizado | `extras-pessoal/obsidian/` (sem a nota do D3-07) |
 | `01b8de6` | 2026-11-28 | AO1: intervalo e tamanho de amostra (em andamento) | `D03/AO1/03-estatistica.ipynb` |
+| `10157b1` | 2026-12-04 | AO1: correlação e causalidade, notebook executado | notebook, `anotacoes-aula.md`, `D03/N2/` |
+| `2ab9659` | 2026-12-04 | **AO1 concluída**: comparação pareada + 9 correções da revisão (passos 5–8) | notebook, `extras-pessoal/` (resumo e backups) |
 
 Comandos úteis para conferir qualquer commit:
 
@@ -198,3 +200,58 @@ alto decidido como baixo: A 5/16, B 1/16.
 - [ ] Passo 6: Restart & Run All, conferir `acertos.csv` inalterado, `pytest`
 - [ ] Passo 7: revisão do `ams-critico`
 - [ ] Passo 8: commit final da AO1 (e atualizar este resumo)
+
+---
+
+## Fase 2, N2: sem commit ainda (2026-12-04)
+
+| Arquivo | O que é | Como conferir |
+|---|---|---|
+| `protocolo-avaliacao.md` (raiz, **novo**) | O protocolo da N2, a partir do modelo do D3-07: cabeçalho, seções 1 a 8 respondidas e a seção extra **9. Fundamentos**. As perguntas-guia (comentários HTML) ficaram; os `[responda aqui]`, a nota "Como usar" e o exemplo do outro domínio saíram; o título perdeu o "— modelo para preencher" | Abra o arquivo; `python D03/D3-07-fechar-a-n2/conferir-entrega.py .` (rodado: 5 ✅) |
+| `D03/AO1/dados/casos-espera.csv` e `depara-espera.csv` (**novos**) | Conjunto de espera: 30 casos E01–E30, mesma receita dos casos B01–B30, semente 20261204, nenhum UDI em comum com os 60. Nenhum agente rodou neles | Comando de geração no `FONTE.md`; rodado duas vezes, saída idêntica byte a byte |
+| `D03/AO1/dados/FONTE.md` | Seção nova **"Conjunto de espera"**: arquivos, receita, exclusão dos 60 UDIs, semente, comando e regra de uso | `git diff D03/AO1/dados/FONTE.md` |
+| `D03/N2/extras-pessoal/plano-n2.md` (**novo**) | Plano da N2: decisões A a I, etapas N1 a N7, fontes de cada seção, números | Abra o arquivo |
+
+**Decisões que entraram no protocolo:** A (espera de 30 casos), B (+10 pp,
+justificativa estatística), C (meta de 80% mantida), D (LLM: temperatura 0,
+3 execuções, maioria), E (seção 9), G (R$ 0,05 por ordem), H (erro grave não
+piora, por contagem), I (espera não desmente).
+
+**Números do protocolo para validar** (todos conferidos contra as saídas do
+notebook e os CSVs): acerto A 35/60 (58,3%, [45,0; 70,0]) e B 26/60 (43,3%) ·
+16 parar / 12 inspecionar / 32 seguir · erro grave A 5/16, B 1/16 · recall
+alto A 10/16, B 2/16 · precisão alto A 10/23, B 2/7 · +10 pp: 364 / 115 / 223
+casos · +5 pp: 1.495 / 454 / 901 · poder com 60 (correlação 0,40): 30% e 11% ·
+acerto da A por metade 19/30 e 16/30 · comparação 21/14/5/20, p = 0,064,
+−15 pp, [−28,3; −1,7] · seção 9: −9/60, 19 discordantes, cossenos 0,94, 0,45
+e 0,18, *w* = 300,008.
+
+### Correções da revisão do `ams-critico` no protocolo (2026-12-04, sem commit)
+
+Versão anterior em [`backup-protocolo-pre-revisao.md`](backup-protocolo-pre-revisao.md).
+
+| # | Seção | O que mudou |
+|---|---|---|
+| 1 | §7, condição 1 | Exige intervalo todo acima de zero **e** p < 0,05 (antes contradizia a §5) |
+| 2 | §6 e §8 | "Só distingue ~15 pp" → 15 pp com só 59% de poder; 80% só perto de 20 pp (conferido: 19 pp com 60 casos) |
+| 3 | §4, ampliação | Mantém a proporção, menos atípicos (9 na base, 6 em uso, sobram 3); exclui também os UDIs da espera |
+| 4 | §4, rótulo | A01–A30 escolhidos à mão (amostragem manual da D2); B e espera sorteados pelo gerador |
+| 5 | §8, variável espúria | As duas versões usam a família (A com ≥ 2 falhas, B com ≥ 1): limitação das duas |
+| 6 | §8, vazamento | Inclui a B (desenhada olhando os 60); 19/30 × 16/30 dentro do acaso |
+| 7 | §9 | "Já aconteceu" → "há um indício… não se distingue do acaso" |
+| 8 | §8 | Linha nova: vibração calculada contra a mediana do próprio lote |
+| 9 | §4 | Depois de aberto, o conjunto de espera entra no de avaliação e um novo é gerado |
+
+Conferidor depois das correções: 5 ✅. Guia da entrega em
+[`guia-entrega-d3.md`](guia-entrega-d3.md).
+
+### Pendências P1, P2, P3 e P5 (2026-12-04, sem commit)
+
+| | Arquivo | O que mudou |
+|---|---|---|
+| P1 | `D03/AO1/scripts/gerador_casos.py` (**novo**) | Cópia de `extras-pessoal/scripts/gerador_casos.py`, para ir na entrega. Rodado do novo lugar, reproduz o conjunto de espera byte a byte |
+| P1 | `D03/AO1/dados/FONTE.md` | Comando aponta para `D03/AO1/scripts/`; aviso de que sem `data/raw/` o carregador cai na amostra de 200 linhas e o gerador muda de resultado sem avisar |
+| P1 | `protocolo-avaliacao.md` §4 | Caminho do gerador na ampliação da D7 |
+| P2 | `agent-spec.md` §4 e §5 | Conjunto (60 casos, ampliação para 250), valores de hoje da linha de base (58,3%, 10/16, 10/23, 5/16), nota apontando para o protocolo; §5 com p95 ≤ 15 s e R$ 0,05. Versão anterior em `backup-agent-spec-pre-n2.md` |
+| P3 | `protocolo-avaliacao.md` §3 | Semente 20260901 no parâmetro `seed` do Gemini, com a ressalva de que o provedor não garante saída idêntica |
+| P5 | (nenhum arquivo) | `D03/D3-05-intervalo-e-testes/solucoes/` não vai na entrega (registrado no guia) |

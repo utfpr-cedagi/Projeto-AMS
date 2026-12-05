@@ -157,6 +157,12 @@ Atividade Orientada.
 calcula, sobre qual conjunto, qual o limiar de sucesso e o
 valor de hoje]
 
+**Revisada na N2 da D3 (2026-12-04):** a definição normativa das métricas,
+do conjunto e do critério de troca de versão está em
+[`protocolo-avaliacao.md`](protocolo-avaliacao.md). Os "valores de hoje"
+abaixo são da linha de base (a versão atual do agente) sobre os 60 casos,
+calculados em `D03/AO1/03-estatistica.ipynb`.
+
 <!--
 Reordenado em 2026-11-14, por orientação do professor (D03, e-mail
 "Casos para atividades D03 - Matemática e Estatística para IA"): na D3 a
@@ -174,39 +180,39 @@ não deve entrar em nenhum laboratório da D3.
 #### **Métrica Primária — Acerto geral**
 **Como se calcula:** quantidade de casos em que a decisão do agente coincide com o rótulo correto, dividido pelo total de casos — valor 0/1 por caso, compatível com o formato `acertos.csv` da AO1.
 
-**Conjunto de dados**: dataset recebido periodicamente com ordens de servico.
+**Conjunto de dados**: os 60 casos rotulados de `D03/AO1/dados/casos-60.csv` (o conjunto de avaliação do `protocolo-avaliacao.md` §4), com ampliação planejada para 250 casos na D7.
 
-**Limiar de sucesso**: maior ou igual a 80%. Valor herdado da métrica anterior, não reconfirmado pelo professor — poderá ser ajustado ao receber uma definição clara sobre isso.
+**Limiar de sucesso**: maior ou igual a 80%. Valor herdado da métrica anterior e mantido na N2 da D3 (`protocolo-avaliacao.md` §1): não foi baixado depois de ver o resultado.
 
-**Valor de hoje**: não medido.
+**Valor de hoje**: 58,3% (35/60), intervalo de 95% de [45,0%; 70,0%]. Abaixo da meta, mesmo no limite superior. A variante B experimental acertou 43,3% (26/60).
 
 #### **Métrica Secundária 1 — Recall da classe "alto"**
 **Como se calcula:** quantidade de máquinas realmente de alto risco, que foram classificadas como alto, dividido pela quantidade total de máquinas realmente de alto risco.
 
-**Conjunto de dados**: dataset recebido periodicamente com ordens de servico.
+**Conjunto de dados**: os 60 casos rotulados de `D03/AO1/dados/casos-60.csv` (o conjunto de avaliação do `protocolo-avaliacao.md` §4), com ampliação planejada para 250 casos na D7.
 
 **Limiar de sucesso**: maior ou igual a 80%. Valor definido inicialmente, o qual poderá ser ajustado ao receber uma definição clara sobre isso.
 
-**Valor de hoje**: não medido.
+**Valor de hoje**: 62,5% (10/16).
 
 #### **Métrica Secundária 2 — Precisão da classe "alto"**
 **Como se calcula:** quantidade de máquinas classificadas como alto que são de fato alto dividio pelo total classificado como alto.
 
 
-**Conjunto de dados**: dataset recebido periodicamente com ordens de servico.
+**Conjunto de dados**: os 60 casos rotulados de `D03/AO1/dados/casos-60.csv` (o conjunto de avaliação do `protocolo-avaliacao.md` §4), com ampliação planejada para 250 casos na D7.
 
 **Limiar de sucesso:** maior ou igual a 80%. Valor definido inicialmente, o qual poderá ser ajustado ao receber uma definição clara sobre isso. 
 
-**Valor de hoje**: não medido.
+**Valor de hoje**: 43,5% (10/23).
 
 #### **Métrica Secundária 3 — Taxa de erro classificados com baixo e deveria ser alto**
 **Como se calcula:** máquinas de risco alto classificadas como baixo dividido pelo total de máquinas de risco alto.
 
-**Conjunto de dados**: dataset recebido periodicamente com ordens de servico.
+**Conjunto de dados**: os 60 casos rotulados de `D03/AO1/dados/casos-60.csv` (o conjunto de avaliação do `protocolo-avaliacao.md` §4), com ampliação planejada para 250 casos na D7.
 
-**Limiar de sucesso:** menor ou igual a 5%. Valor definido inicialmente, o qual poderá ser ajustado ao receber uma definição clara sobre isso. 
+**Limiar de sucesso:** menor ou igual a 5%. Valor definido inicialmente, o qual poderá ser ajustado ao receber uma definição clara sobre isso. Com 16 casos de risco alto, na prática a meta só é atingida com 0/16.
 
-**Valor de hoje**: não medido.
+**Valor de hoje**: 31,3% (5/16), decididos como `seguir_operando`. É a métrica de qualidade do domínio do protocolo (§2) e entra no critério de troca de versão (§7): uma versão nova não pode piorar este número.
 
 ---
 
@@ -231,13 +237,16 @@ aceita — com um exemplo numérico]
 serviço e receber a recomendação — o usuário (`dominio.md`, item 3) tem
 "pouco tempo entre uma ordem e outra" e precisa de resposta curta; acima
 disso, o técnico decide no boca-a-boca antes que o sistema responda, e a
-recomendação perde valor por chegar tarde.
+recomendação perde valor por chegar tarde. **Critério medido** (`protocolo-avaliacao.md`
+§2): p95 ≤ 15 s, reportado por p50 e p95, nunca pela média.
 
 **Custo aceitável:** o volume é de ordens de serviço, não de requisições em
 massa — o custo por ordem (chamadas de LLM + consultas) deve ficar baixo o
 suficiente para rodar em toda ordem aberta na planta, não só nas
-suspeitas. Valor inicial de referência: poucos centavos por ordem — a
-calibrar quando houver medição real de uso (D7 em diante).
+suspeitas. **Limite de referência: R$ 0,05 por ordem de serviço**
+(fixado na N2 da D3, `protocolo-avaliacao.md` §2), a calibrar quando houver
+medição real de uso (D7 em diante). Hoje o agente é de regras e custa
+R$ 0,00 por ordem.
 
 **O que o agente jamais faz sozinho:** bloquear/etiquetar fisicamente a
 máquina (LOTO) ou liberar a máquina para operação — vem do catálogo de
