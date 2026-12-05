@@ -1,0 +1,148 @@
+arquivo : C:\temp\UTFPR\Projeto-AMS\D04\D4-02-laboratorios-E2\exploracao-lab03-2-perguntas.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 9
+--------------------------------------------------------------
+[1/9] SELECT posicao, caminho, round(distancia::numeric, 3) AS distancia, tr…
+  — linha 1
+      posicao   : 1
+      caminho   : brutos/os-003.txt
+      distancia : 0.000
+      trecho    : O carro do cliente não pega de manhã, só depois que esquenta. Já trocou bateria e continua.
+  — linha 2
+      posicao   : 41
+      caminho   : brutos/os-004.txt
+      distancia : 0.648
+      trecho    : Dificuldade de partida a frio; motor exige várias tentativas pela manhã antes de entrar em funcionamento.
+  (2 linha(s))
+[2/9] SELECT caminho, criado_em::date AS criado_em,
+  caminho           | criado_em  | distancia
+  ------------------+------------+----------
+  brutos/os-003.txt | 2025-10-14 | 0.000    
+  brutos/os-038.txt | 2026-06-07 | 0.349    
+  brutos/os-025.txt | 2026-03-11 | 0.382    
+  brutos/os-048.txt | 2026-08-13 | 0.399    
+  brutos/os-010.txt | 2025-11-30 | 0.400    
+  brutos/os-015.txt | 2026-01-03 | 0.410    
+  brutos/os-021.txt | 2026-02-12 | 0.414    
+  brutos/os-023.txt | 2026-02-26 | 0.420    
+  brutos/os-008.txt | 2025-11-17 | 0.443    
+  brutos/os-026.txt | 2026-03-18 | 0.445    
+  (10 linha(s))
+[3/9] SELECT caminho,
+  caminho           | euclidiana | cosseno
+  ------------------+------------+--------
+  brutos/os-003.txt | 0.0000     | 0.0000 
+  brutos/os-038.txt | 0.8359     | 0.3494 
+  brutos/os-025.txt | 0.8739     | 0.3819 
+  brutos/os-048.txt | 0.8938     | 0.3994 
+  brutos/os-010.txt | 0.8940     | 0.3997 
+  (5 linha(s))
+[4/9] SELECT round(min(vector_norms)::numeric, 6) AS norma_minima,
+  norma_minima | norma_maxima
+  -------------+-------------
+  1.000000     | 1.000001    
+  (1 linha(s))
+[5/9] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=28.08..28.09 rows=5 width=40) (actual time=0.055..0.056 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..13.62 rows=1 width=32) (actual time=0.003..0.018 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=14.46..14.58 rows=50 width=40) (actual time=0.054..0.054 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..13.62 rows=50 width=40) (actual time=0.028..0.043 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.108 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.073 ms
+  (11 linha(s))
+[6/9] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=28.08..28.09 rows=5 width=40) (actual time=0.048..0.049 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..13.62 rows=1 width=32) (actual time=0.002..0.017 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=14.46..14.58 rows=50 width=40) (actual time=0.047..0.047 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..13.62 rows=50 width=40) (actual time=0.025..0.039 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.092 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.064 ms
+  (11 linha(s))
+[7/9] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=28.08..28.09 rows=5 width=40) (actual time=0.046..0.047 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..13.62 rows=1 width=32) (actual time=0.002..0.015 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=14.46..14.58 rows=50 width=40) (actual time=0.045..0.045 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..13.62 rows=50 width=40) (actual time=0.022..0.037 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.073 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.059 ms
+  (11 linha(s))
+[8/9] SET enable_seqscan = off
+  ✅ SET
+[9/9] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=10000000070.00..10000000075.26 rows=5 width=40) (actual time=211.749..211.754 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=10000000000.00..10000000013.62 rows=1 width=32) (actual time=0.026..0.043 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Index Scan using documentos_vetor_hnsw on documentos  (cost=56.38..109.00 rows=50 width=40) (actual time=0.259..0.263 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Order By: (vetor <=> $0)
+  — linha 8
+      QUERY PLAN : Planning Time: 0.117 ms
+  — linha 9
+      QUERY PLAN : JIT:
+  — linha 10
+      QUERY PLAN :   Functions: 10
+  — linha 11
+      QUERY PLAN :   Options: Inlining true, Optimization true, Expressions true, Deforming true
+  — linha 12
+      QUERY PLAN :   Timing: Generation 1.573 ms, Inlining 108.852 ms, Optimization 54.193 ms, Emission 48.449 ms, Total 213.067 ms
+  — linha 13
+      QUERY PLAN : Execution Time: 465.448 ms
+  (13 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim

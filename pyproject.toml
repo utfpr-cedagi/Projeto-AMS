@@ -39,6 +39,10 @@ dependencies = [
 
   # Configuração via .env
   "python-dotenv==1.2.3",
+
+  # Banco (D4): o rodar-sql.py e o teste-lab03.py falam com o PostgreSQL
+  # da máquina; a imagem leva o mesmo pacote pelo requirements.txt
+  "psycopg[binary]==3.3.9",
 ]
 
 [project.optional-dependencies]

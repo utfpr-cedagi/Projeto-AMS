@@ -1,0 +1,83 @@
+arquivo : C:\temp\UTFPR\Projeto-AMS\D04\D4-02-laboratorios-E2\exploracao-lab03-1-sem-indice.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 4
+--------------------------------------------------------------
+[1/4] SELECT count(*) AS indices_hnsw FROM pg_indexes
+  indices_hnsw
+  ------------
+  0           
+  (1 linha(s))
+[2/4] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=57.37..57.39 rows=5 width=40) (actual time=0.092..0.094 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..22.43 rows=4 width=32) (actual time=0.004..0.027 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=34.95..36.83 rows=754 width=40) (actual time=0.090..0.091 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..22.43 rows=754 width=40) (actual time=0.047..0.064 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.293 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.769 ms
+  (11 linha(s))
+[3/4] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=57.37..57.39 rows=5 width=40) (actual time=0.067..0.068 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..22.43 rows=4 width=32) (actual time=0.004..0.022 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=34.95..36.83 rows=754 width=40) (actual time=0.066..0.066 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..22.43 rows=754 width=40) (actual time=0.036..0.055 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.101 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.086 ms
+  (11 linha(s))
+[4/4] EXPLAIN ANALYZE
+  — linha 1
+      QUERY PLAN : Limit  (cost=57.37..57.39 rows=5 width=40) (actual time=0.056..0.057 rows=5 loops=1)
+  — linha 2
+      QUERY PLAN :   InitPlan 1 (returns $0)
+  — linha 3
+      QUERY PLAN :     ->  Seq Scan on documentos documentos_1  (cost=0.00..22.43 rows=4 width=32) (actual time=0.003..0.019 rows=1 loops=1)
+  — linha 4
+      QUERY PLAN :           Filter: (caminho = 'brutos/os-003.txt'::text)
+  — linha 5
+      QUERY PLAN :           Rows Removed by Filter: 49
+  — linha 6
+      QUERY PLAN :   ->  Sort  (cost=34.95..36.83 rows=754 width=40) (actual time=0.055..0.055 rows=5 loops=1)
+  — linha 7
+      QUERY PLAN :         Sort Key: ((documentos.vetor <=> $0))
+  — linha 8
+      QUERY PLAN :         Sort Method: top-N heapsort  Memory: 25kB
+  — linha 9
+      QUERY PLAN :         ->  Seq Scan on documentos  (cost=0.00..22.43 rows=754 width=40) (actual time=0.031..0.046 rows=50 loops=1)
+  — linha 10
+      QUERY PLAN : Planning Time: 0.124 ms
+  — linha 11
+      QUERY PLAN : Execution Time: 0.074 ms
+  (11 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim

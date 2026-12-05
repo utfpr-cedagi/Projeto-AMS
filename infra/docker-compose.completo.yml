@@ -16,6 +16,11 @@ services:
     # A versão é FIXA, e não por acaso: `latest` muda embaixo de você. Esta é
     # a versão que o pacote de abertura mandou baixar na véspera.
     image: pgvector/pgvector:0.8.6-pg16
+    # Laboratório 03: publica a porta SÓ para esta máquina (127.0.0.1), para o
+    # rodar-sql.py e o teste-lab03.py — que rodam FORA do conjunto — alcançarem
+    # o banco em localhost:5432. Sem o 127.0.0.1 o banco ficaria exposto à
+    # rede local. A app continua usando o nome do serviço (banco).
+    ports: ["127.0.0.1:5432:5432"]
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: projeto
