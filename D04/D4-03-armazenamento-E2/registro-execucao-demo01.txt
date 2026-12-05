@@ -1,0 +1,234 @@
+Registro de execução — Demonstração 01 (D4-E2 slides 25-27): armazenamento de objetos
+Produção própria. Executado em 05/12/2026 15:43 · destino local (MinIO em container).
+Só o serviço 'objetos' foi subido; o banco e o app do compose não.
+Portas restritas a 127.0.0.1 por um arquivo complementar local (portas-locais.yml, fora do repo):
+  services: objetos: ports: !override [127.0.0.1:9000:9000, 127.0.0.1:9001:9001]
+Os comandos 'uv run --no-project --with boto3==1.36.6 python' equivalem ao 'python' do professor,
+num ambiente descartável (o projeto não tem boto3).
+
+================================================================
+PASSO 1 — subir só o MinIO
+================================================================
+
+$ docker compose -f compose-com-objetos.yml up -d objetos
+ Network demo01_default Creating 
+ Volume demo01_objetos_demo01 Creating 
+ Network demo01_default Creating 
+ Volume demo01_objetos_demo01 Creating 
+ Volume demo01_objetos_demo01 Created 
+ Volume demo01_objetos_demo01 Created 
+ Network demo01_default Created 
+ Network demo01_default Created 
+ Container demo01-objetos-1 Creating 
+ Container demo01-objetos-1 Created 
+ Container demo01-objetos-1 Starting 
+ Container demo01-objetos-1 Started 
+MinIO respondeu: HTTP 200
+
+$ docker compose -f compose-com-objetos.yml ps
+NAME               IMAGE                                        COMMAND                  SERVICE   CREATED         STATUS         PORTS
+demo01-objetos-1   bitnamilegacy/minio:2025.7.23-debian-12-r3   "/opt/bitnami/script…"   objetos   5 seconds ago   Up 4 seconds   127.0.0.1:9000-9001->9000-9001/tcp
+
+================================================================
+PASSO 2 — a demonstração, 1ª vez (cria o bucket, os 5 prefixos e envia um arquivo)
+================================================================
+
+$ python rodar.py --destino local
+Demonstração 01 — destino local
+------------------------------------------------------------
+  OBJETOS_URL         de padrão do destino local, 21 caracteres
+  OBJETOS_ACCESS_KEY  de padrão do destino local, 12 caracteres
+  OBJETOS_SECRET_KEY  de padrão do destino local, 18 caracteres
+  OBJETOS_BUCKET      (vazia)
+------------------------------------------------------------
+OBJETOS_URL        = http://localhost:9000
+OBJETOS_ACCESS_KEY = <omitido> — definida, 12 caracteres
+OBJETOS_SECRET_KEY = <omitido> — definida, 18 caracteres
+OBJETOS_BUCKET     = (vazia) (o padrão vale: projeto)
+------------------------------------------------------------
+bucket pronto; prefixos criados agora: brutos, processados, indices, modelos, avaliacao
+objetos: 2
+gravado em: brutos/demo-01-ordem-001.txt
+  brutos/ brutos/LEIA-ME.txt
+  brutos/ brutos/demo-01-ordem-001.txt
+
+================================================================
+PASSO 3 — a demonstração, 2ª vez (idempotente: não recria nada, sobrescreve a mesma chave)
+================================================================
+
+$ python rodar.py --destino local
+Demonstração 01 — destino local
+------------------------------------------------------------
+  OBJETOS_URL         de padrão do destino local, 21 caracteres
+  OBJETOS_ACCESS_KEY  de padrão do destino local, 12 caracteres
+  OBJETOS_SECRET_KEY  de padrão do destino local, 18 caracteres
+  OBJETOS_BUCKET      (vazia)
+------------------------------------------------------------
+OBJETOS_URL        = http://localhost:9000
+OBJETOS_ACCESS_KEY = <omitido> — definida, 12 caracteres
+OBJETOS_SECRET_KEY = <omitido> — definida, 18 caracteres
+OBJETOS_BUCKET     = (vazia) (o padrão vale: projeto)
+------------------------------------------------------------
+bucket pronto; prefixos criados agora: nenhum (já existia)
+objetos: 2
+gravado em: brutos/demo-01-ordem-001.txt
+  brutos/ brutos/LEIA-ME.txt
+  brutos/ brutos/demo-01-ordem-001.txt
+
+================================================================
+PASSO 4 — derrubar SEM -v e subir: os objetos sobrevivem (volume preservado)
+================================================================
+
+$ docker compose -f compose-com-objetos.yml down
+ Container demo01-objetos-1 Stopping 
+ Container demo01-objetos-1 Stopped 
+ Container demo01-objetos-1 Removing 
+ Container demo01-objetos-1 Removed 
+ Network demo01_default Removing 
+ Network demo01_default Removed 
+
+$ docker compose -f compose-com-objetos.yml up -d objetos
+ Network demo01_default Creating 
+ Network demo01_default Creating 
+ Network demo01_default Created 
+ Network demo01_default Created 
+ Container demo01-objetos-1 Creating 
+ Container demo01-objetos-1 Created 
+ Container demo01-objetos-1 Starting 
+ Container demo01-objetos-1 Started 
+MinIO respondeu: HTTP 200
+
+$ python listar.py   (lista o bucket inteiro, sem enviar nada)
+bucket projeto: 6 objeto(s)
+  - avaliacao/LEIA-ME.txt
+  - brutos/LEIA-ME.txt
+  - brutos/demo-01-ordem-001.txt
+  - indices/LEIA-ME.txt
+  - modelos/LEIA-ME.txt
+  - processados/LEIA-ME.txt
+
+$ docker volume ls --filter name=demo01
+DRIVER    VOLUME NAME
+local     demo01_objetos_demo01
+
+================================================================
+PASSO 5 — derrubar COM -v e subir: o bucket sumiu
+================================================================
+
+$ docker compose -f compose-com-objetos.yml down -v
+ Container demo01-objetos-1 Stopping 
+ Container demo01-objetos-1 Stopped 
+ Container demo01-objetos-1 Removing 
+ Container demo01-objetos-1 Removed 
+ Volume demo01_objetos_demo01 Removing 
+ Network demo01_default Removing 
+ Volume demo01_objetos_demo01 Removed 
+ Network demo01_default Removed 
+
+$ docker compose -f compose-com-objetos.yml up -d objetos
+ Network demo01_default Creating 
+ Volume demo01_objetos_demo01 Creating 
+ Network demo01_default Creating 
+ Volume demo01_objetos_demo01 Creating 
+ Volume demo01_objetos_demo01 Created 
+ Volume demo01_objetos_demo01 Created 
+ Network demo01_default Created 
+ Network demo01_default Created 
+ Container demo01-objetos-1 Creating 
+ Container demo01-objetos-1 Created 
+ Container demo01-objetos-1 Starting 
+ Container demo01-objetos-1 Started 
+MinIO respondeu: HTTP 200
+
+$ python listar.py
+bucket projeto: NoSuchBucket
+
+================================================================
+PASSO 6 — os labs 1-3 continuam intactos
+================================================================
+
+$ docker ps --format "{{.Names}} | {{.Status}} | {{.Ports}}"
+demo01-objetos-1 | Up 44 seconds | 127.0.0.1:9000-9001->9000-9001/tcp
+ams-completo-banco-1 | Up 2 hours (healthy) | 127.0.0.1:5432->5432/tcp
+
+$ docker volume ls --filter name=ams-completo
+DRIVER    VOLUME NAME
+local     ams-completo_dados-banco
+
+$ docker images lab01 / ams-completo-app
+ams-completo-app:latest  6 hours ago
+lab01:latest  6 hours ago
+
+$ python teste-lab03.py   (na pasta do Lab 03)
+Verificação do Laboratório 03 — o índice do meu domínio
+--------------------------------------------------------------
+[1/5] extensão de vetores…
+  ✅ extensão vector ativa
+[2/5] tabela documentos com as colunas do slide 36…
+  ✅ id, caminho, trecho, criado_em, vetor
+[3/5] cinquenta documentos carregados…
+  ✅ 50 documentos
+[4/5] o índice vetorial existe (e foi criado DEPOIS da carga)…
+  ✅ índice hnsw com vector_cosine_ops
+[5/5] a busca: cinco linhas, distância crescente, filtro por data…
+  ✅ cinco linhas, distâncias 0.000…0.400 crescentes (16.0 ms)
+  ✅ filtro por data na mesma consulta: 5 linhas, todas de 2026 (16.0 ms)
+--------------------------------------------------------------
+✅ critério do slide 41 cumprido — cole esta saída na entrega
+
+================================================================
+PASSO 7 — demonstração de novo, para o bucket ficar visível no console (http://localhost:9001)
+================================================================
+
+$ python rodar.py --destino local
+bucket pronto; prefixos criados agora: brutos, processados, indices, modelos, avaliacao
+objetos: 2
+gravado em: brutos/demo-01-ordem-001.txt
+  brutos/ brutos/LEIA-ME.txt
+  brutos/ brutos/demo-01-ordem-001.txt
+
+================================================================
+OBSERVAÇÃO — o console web (http://localhost:9001) não abre
+================================================================
+O compose promete o console na 9001, mas nada responde lá. Diagnóstico (só leitura):
+- o processo sobe com `--console-address :9001` (configuração certa);
+- dentro do container só a 9000 (API) está escutando; a 9001 não;
+- o log mostra só "API: http://localhost:9000", sem a linha "WebUI: ...:9001";
+- o binário TEM o console embutido (módulo github.com/minio/console@v1.7.7,
+  "MinIO Console" no executável) e MINIO_BROWSER não está definida;
+- versão: DEVELOPMENT.2025-07-23 (build da Bitnami, repositório Bitnami Legacy).
+Causa não identificada; deixado assim. Não afeta a demonstração: gravar,
+listar e o efeito do down -v funcionaram. Para ver o bucket sem console:
+
+$ docker exec demo01-objetos-1 mc ls --recursive local/projeto
+[2026-12-05 18:48:08 UTC]   291B STANDARD avaliacao/LEIA-ME.txt
+[2026-12-05 18:48:08 UTC]   288B STANDARD brutos/LEIA-ME.txt
+[2026-12-05 18:48:30 UTC]   139B STANDARD brutos/demo-01-ordem-001.txt
+[2026-12-05 18:48:08 UTC]   289B STANDARD indices/LEIA-ME.txt
+[2026-12-05 18:48:08 UTC]   289B STANDARD modelos/LEIA-ME.txt
+[2026-12-05 18:48:08 UTC]   293B STANDARD processados/LEIA-ME.txt
+
+$ docker exec demo01-objetos-1 mc cat local/projeto/brutos/demo-01-ordem-001.txt
+Ordem de serviço 001 — oficina exemplo.
+Serviço: troca de óleo. Total: R$ 450,00.
+Gravada pela Demonstração 01 (D4-E2 slide 25).
+
+================================================================
+LIMPEZA — down -v só do conjunto demo01
+================================================================
+
+$ docker compose -f compose-com-objetos.yml down -v
+ Container demo01-objetos-1 Stopping 
+ Container demo01-objetos-1 Stopped 
+ Container demo01-objetos-1 Removing 
+ Container demo01-objetos-1 Removed 
+ Volume demo01_objetos_demo01 Removing 
+ Network demo01_default Removing 
+ Volume demo01_objetos_demo01 Removed 
+ Network demo01_default Removed 
+
+$ docker ps --format "{{.Names}} | {{.Status}}"
+ams-completo-banco-1 | Up 2 hours (healthy)
+
+$ docker volume ls --format "{{.Name}}" | grep -E "demo01|ams-completo"
+ams-completo_dados-banco
