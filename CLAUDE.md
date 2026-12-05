@@ -42,7 +42,8 @@ Detalhes completos em [`dominio.md`](dominio.md).
 - `D0N/` (ex.: [`D02/`](D02/)) — uma pasta por disciplina, com uma subpasta
   por laboratório (`D2-01-...`, `D2-02-...`). Ver [`D02/CLAUDE.md`](D02/CLAUDE.md)
   para o padrão dos laboratórios de busca em andamento e
-  [`D03/CLAUDE.md`](D03/CLAUDE.md) para a D3.
+  [`D03/CLAUDE.md`](D03/CLAUDE.md) para a D3 e [`D04/CLAUDE.md`](D04/CLAUDE.md)
+  para a D4.
 - **Curso vs. produção própria:** não é uma convenção única do projeto —
   cada disciplina decide. `D02/D2-06-agente-baseline/` separa o que veio do
   pacote (raiz do lab) do que o autor produziu (subpasta `adaptacao-ams/`);
