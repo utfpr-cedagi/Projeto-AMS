@@ -5,6 +5,8 @@ data: 2026-11-07
 autor: Daniel Martinhao
 branches:
   - feature/D03_E01
+  - feature/D03_E04
+  - uv-setup
 tags:
   - commit
   - disciplina/D03
@@ -13,7 +15,7 @@ tags:
 # dca31b6 — Finaliza D3-02 (descida de gradiente, a mao)
 
 **Data:** 2026-11-07 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[11d5f0c]]
 
 Implementa as derivadas dw/db em esqueleto.py (TAREFA 1 e 2, slide 9),

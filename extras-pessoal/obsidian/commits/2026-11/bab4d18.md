@@ -6,6 +6,7 @@ autor: Daniel Martinhao
 branches:
   - feature/D02_E04
   - feature/D03_E01
+  - feature/D03_E04
   - uv-setup
 tags:
   - commit
@@ -15,7 +16,7 @@ tags:
 # bab4d18 — Alinha tabelas do lab-03, fecha recalibracao do lab-06 e adiciona material do lab-09
 
 **Data:** 2026-11-02 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[uv-setup]]
+**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[d608040]]
 
 - consultas_ams.py: alinha colunas das tuplas Fonte (so formatacao)

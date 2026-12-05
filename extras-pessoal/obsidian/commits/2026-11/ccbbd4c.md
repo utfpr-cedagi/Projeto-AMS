@@ -5,6 +5,7 @@ data: 2026-11-02
 autor: Daniel Martinhao
 branches:
   - feature/D03_E01
+  - feature/D03_E04
   - uv-setup
 tags:
   - commit
@@ -14,7 +15,7 @@ tags:
 # ccbbd4c — Merge feature/D02_E04: fecha D2 em uv-setup (tronco de trabalho)
 
 **Data:** 2026-11-02 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]], [[uv-setup]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[9c58328]], [[56a92b3]]
 
 uv-setup passa a ser o tronco cumulativo de trabalho (infra uv + conteudo

@@ -5,6 +5,8 @@ data: 2026-11-07
 autor: Daniel Martinhao
 branches:
   - feature/D03_E01
+  - feature/D03_E04
+  - uv-setup
 tags:
   - commit
   - disciplina/D03
@@ -13,7 +15,7 @@ tags:
 # ea70f1e — Preenche relatorio-dado.md do D3-03 (estatistica descritiva)
 
 **Data:** 2026-11-07 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[dca31b6]]
 
 Decisoes caso a caso sobre os 25 extremos marcados (mantidos todos,

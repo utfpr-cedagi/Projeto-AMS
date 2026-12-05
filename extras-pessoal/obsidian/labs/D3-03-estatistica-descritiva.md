@@ -2,7 +2,7 @@
 gerado: true
 disciplina: D03
 codigo: D3-03
-status: "pacote extraído, ainda não iniciado"
+status: entregue (entrega/D03_E01); o medidas.py é usado pelo notebook da AO1
 entrega: —
 tags:
   - lab
@@ -12,7 +12,7 @@ tags:
 # D3-03 — Estatística descritiva
 
 Disciplina: [[D03]] · Pasta: `D03/D3-03-estatistica-descritiva/`
-**Status:** pacote extraído, ainda não iniciado
+**Status:** entregue (entrega/D03_E01); o medidas.py é usado pelo notebook da AO1
 
 ## Arquivos
 
@@ -22,8 +22,9 @@ Disciplina: [[D03]] · Pasta: `D03/D3-03-estatistica-descritiva/`
 - `D03/D3-03-estatistica-descritiva/relatorio-dado.md`
 - `D03/D3-03-estatistica-descritiva/teste.py`
 
-## Commits (2)
+## Commits (3)
 
+- 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-07 [[ea70f1e]] — Preenche relatorio-dado.md do D3-03 (estatistica descritiva)
 - 2026-11-07 [[11d5f0c]] — Separa casos-gerados em data/ e ajusta D2-06; extrai pacotes D3-02 a D3-04
 

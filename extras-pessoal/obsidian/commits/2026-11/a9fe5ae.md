@@ -5,6 +5,8 @@ data: 2026-11-14
 autor: Daniel Martinhao
 branches:
   - feature/D03_E01
+  - feature/D03_E04
+  - uv-setup
 tags:
   - commit
 ---
@@ -12,7 +14,7 @@ tags:
 # a9fe5ae — Adiciona agentes e skills do Claude Code (.claude/)
 
 **Data:** 2026-11-14 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
 **Pais:** [[42d27e4]]
 
 Cinco agentes (ams-dominio, ams-dataset, ams-documentador, ams-critico,

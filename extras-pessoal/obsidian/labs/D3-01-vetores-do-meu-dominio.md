@@ -23,8 +23,9 @@ Disciplina: [[D03]] · Pasta: `D03/D3-01-vetores-do-meu-dominio/`
 - `D03/D3-01-vetores-do-meu-dominio/saida-esqueleto.txt`
 - `D03/D3-01-vetores-do-meu-dominio/teste.py`
 
-## Commits (1)
+## Commits (2)
 
+- 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-07 [[4078c99]] — Adiciona gerador de casos e entrega D3-01 (vetores do meu dominio)
 
 <!-- manual -->

@@ -1,0 +1,29 @@
+---
+gerado: true
+disciplina: D03
+codigo: D3-05
+status: executado (anotacoes-intervalo.md)
+entrega: —
+tags:
+  - lab
+  - disciplina/D03
+---
+
+# D3-05 — Intervalo do meu número
+
+Disciplina: [[D03]] · Pasta: `D03/D3-05-intervalo-e-testes/`
+**Status:** executado (anotacoes-intervalo.md)
+
+## Arquivos
+
+- `D03/D3-05-intervalo-e-testes/comum/`
+- `D03/D3-05-intervalo-e-testes/exercicio-entropia-cruzada/`
+- `D03/D3-05-intervalo-e-testes/lab-05-intervalo-do-meu-numero/`
+- `D03/D3-05-intervalo-e-testes/solucoes/`
+
+## Commits (2)
+
+- 2026-11-27 [[4c11bb3]] — Enxuga as respostas do lab-05 da D3
+- 2026-11-27 [[0867710]] — Executa o lab-05 da D3: intervalo de confiança dos acertos
+
+<!-- manual -->

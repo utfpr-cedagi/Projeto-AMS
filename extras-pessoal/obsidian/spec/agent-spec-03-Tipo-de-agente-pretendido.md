@@ -23,8 +23,9 @@ Parte de [[agent-spec]].
 
 - [[D2-08-fechar-a-n2]]
 
-## Commits que alteraram (4)
+## Commits que alteraram (5)
 
+- 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-14 [[9b528e0]] — Reordena metrica primaria (acerto geral) e adapta casos ao esquema da D3
 - 2026-11-02 [[3482a9a]] — Entrega D02: PEAS, formulacao por busca, agente baseline e fechamento da N2
 - 2026-11-02 [[d608040]] — Fecha a N2 (D2-08): preenche agent-spec.md §3/§5, relatorio e analise
