@@ -1,0 +1,125 @@
+Registro de execução — Laboratório 03 (produção própria, fora do que o lab pede)
+Executado em 05/12/2026 13:53 · perfil completo · banco ams-completo-banco-1 (127.0.0.1:5432)
+Banco já populado de execução anterior: os passos 1-3 foram re-executados (são idempotentes).
+A saída oficial do teste, a que o lab pede na entrega, está em saida-lab03.txt.
+As consultas das perguntas 2-4 têm saída própria em exploracao-lab03-*.txt.
+
+================================================================
+PASSO 1 — extensão e tabela (slide 41, item 1)
+  $ python rodar-sql.py esqueleto-lab03/01-criar-a-tabela.sql
+================================================================
+arquivo : C:\temp\UTFPR\Projeto-AMS\D04\D4-02-laboratorios-E2\esqueleto-lab03\01-criar-a-tabela.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 2
+--------------------------------------------------------------
+[1/2] CREATE EXTENSION IF NOT EXISTS vector
+  ✅ CREATE EXTENSION
+[2/2] CREATE TABLE IF NOT EXISTS documentos (
+  ✅ CREATE TABLE
+--------------------------------------------------------------
+✅ arquivo executado até o fim
+
+================================================================
+PASSO 2 — carga dos 50 vetores da pasta vetores/ (item 2)
+  $ python rodar-sql.py vetores/carregar.sql
+================================================================
+arquivo : C:\temp\UTFPR\Projeto-AMS\D04\D4-02-laboratorios-E2\vetores\carregar.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 7
+--------------------------------------------------------------
+[1/7] CREATE TEMP TABLE trechos_carregados (
+  ✅ CREATE TABLE
+[2/7] CREATE TEMP TABLE vetores_carregados (
+  ✅ CREATE TABLE
+[3/7] \copy trechos_carregados FROM 'oficina-trechos.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-trechos.csv → trechos_carregados
+[4/7] \copy vetores_carregados FROM 'oficina-vetores.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-vetores.csv → vetores_carregados
+[5/7] DELETE FROM documentos WHERE caminho IN (SELECT caminho FROM trechos_c…
+  ✅ DELETE 50
+[6/7] INSERT INTO documentos (caminho, trecho, criado_em, vetor)
+  ✅ INSERT 0 50
+[7/7] SELECT count(*) AS documentos_carregados FROM documentos
+  documentos_carregados
+  ---------------------
+  50                   
+  (1 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim
+
+================================================================
+PASSO 3 — índice HNSW, busca top-5 e busca com filtro de data (itens 3 e 4)
+  $ python rodar-sql.py esqueleto-lab03/02-indexar-e-buscar.sql
+================================================================
+arquivo : C:\temp\UTFPR\Projeto-AMS\D04\D4-02-laboratorios-E2\esqueleto-lab03\02-indexar-e-buscar.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 3
+--------------------------------------------------------------
+[1/3] CREATE INDEX IF NOT EXISTS documentos_vetor_hnsw
+  ✅ CREATE INDEX
+[2/3] SELECT caminho,
+  — linha 1
+      caminho   : brutos/os-003.txt
+      trecho    : O carro do cliente não pega de manhã, só depois que esquenta. Já trocou bateria e continua.
+      distancia : 0.0
+  — linha 2
+      caminho   : brutos/os-038.txt
+      trecho    : Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.
+      distancia : 0.34936056438910157
+  — linha 3
+      caminho   : brutos/os-025.txt
+      trecho    : Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade.
+      distancia : 0.38188311293511956
+  — linha 4
+      caminho   : brutos/os-048.txt
+      trecho    : Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela.
+      distancia : 0.3994019804780896
+  — linha 5
+      caminho   : brutos/os-010.txt
+      trecho    : Suspensão traseira batendo em lombada com barulho oco. Verificar batentes e coxins das molas.
+      distancia : 0.39966163617102546
+  (5 linha(s))
+[3/3] SELECT caminho,
+  — linha 1
+      caminho   : brutos/os-038.txt
+      trecho    : Marcha lenta oscilando e carro morrendo no semáforo. Corpo de borboleta com sujeira acumulada.
+      distancia : 0.34936056438910157
+  — linha 2
+      caminho   : brutos/os-025.txt
+      trecho    : Amortecedores dianteiros com óleo vazando. Substituição em par recomendada para manter a estabilidade.
+      distancia : 0.38188311293511956
+  — linha 3
+      caminho   : brutos/os-048.txt
+      trecho    : Rodas dianteiras arrastam em manobra fechada. Achado: medidas de pneu fora da especificação da tabela.
+      distancia : 0.3994019804780896
+  — linha 4
+      caminho   : brutos/os-015.txt
+      trecho    : Bateria nova descarregando em dois dias parado. Teste de corrente de fuga no sistema elétrico.
+      distancia : 0.4101458114993968
+  — linha 5
+      caminho   : brutos/os-021.txt
+      trecho    : Limpeza de bicos injetores por ultrassom agendada. Cliente relata falhas em marcha lenta há um mês.
+      distancia : 0.41432035098808884
+  (5 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim
+
+================================================================
+TESTE — critério do slide 41
+  $ python teste-lab03.py
+================================================================
+Verificação do Laboratório 03 — o índice do meu domínio
+--------------------------------------------------------------
+[1/5] extensão de vetores…
+  ✅ extensão vector ativa
+[2/5] tabela documentos com as colunas do slide 36…
+  ✅ id, caminho, trecho, criado_em, vetor
+[3/5] cinquenta documentos carregados…
+  ✅ 50 documentos
+[4/5] o índice vetorial existe (e foi criado DEPOIS da carga)…
+  ✅ índice hnsw com vector_cosine_ops
+[5/5] a busca: cinco linhas, distância crescente, filtro por data…
+  ✅ cinco linhas, distâncias 0.000…0.400 crescentes (0.0 ms)
+  ✅ filtro por data na mesma consulta: 5 linhas, todas de 2026 (16.0 ms)
+--------------------------------------------------------------
+✅ critério do slide 41 cumprido — cole esta saída na entrega

@@ -1,0 +1,237 @@
+Registro de execução — Laboratório 02 (produção própria, fora do que o lab pede)
+Executado em 05/12/2026 13:56 · perfil completo · infra/docker-compose.completo.yml
+A saída oficial do teste, a que o lab pede na entrega, está em saida-lab02.txt.
+Senha mascarada como ****. Diferença em relação à 1ª execução: desde o Lab 03 o
+compose publica a porta do banco em 127.0.0.1:5432 (o rodar-sql.py precisa dela).
+
+================================================================
+PERGUNTA 1 — o banco responde pelo nome do serviço?
+================================================================
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml run --rm app sh -c 'echo "$BANCO_URL"'
+ Container ams-completo-banco-1 Running 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-run-ba9d1fabbea2 Creating 
+ Container ams-completo-app-run-ba9d1fabbea2 Created 
+postgresql://postgres:****@banco:5432/projeto
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml port banco 5432
+127.0.0.1:5432
+(na 1ª execução deu ':0' — porta não publicada; agora só para 127.0.0.1, por causa do Lab 03)
+
+================================================================
+PERGUNTA 3 — derrube e suba de novo: o dado continua lá?
+================================================================
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml run --rm app
+ Container ams-completo-banco-1 Running 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-run-6cfe0ae285a1 Creating 
+ Container ams-completo-app-run-6cfe0ae285a1 Created 
+resultado: visita numero 10 registrada no banco
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml down
+ Container ams-completo-app-1 Stopping 
+ Container ams-completo-app-1 Stopped 
+ Container ams-completo-app-1 Removing 
+ Container ams-completo-app-1 Removed 
+ Container ams-completo-banco-1 Stopping 
+ Container ams-completo-banco-1 Stopped 
+ Container ams-completo-banco-1 Removing 
+ Container ams-completo-banco-1 Removed 
+ Network ams-completo_default Removing 
+ Network ams-completo_default Removed 
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml up -d
+ Network ams-completo_default Creating 
+ Network ams-completo_default Creating 
+ Network ams-completo_default Created 
+ Network ams-completo_default Created 
+ Container ams-completo-banco-1 Creating 
+ Container ams-completo-banco-1 Created 
+ Container ams-completo-app-1 Creating 
+ Container ams-completo-app-1 Created 
+ Container ams-completo-banco-1 Starting 
+ Container ams-completo-banco-1 Started 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-1 Starting 
+ Container ams-completo-app-1 Started 
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml logs app
+app-1  | resultado: visita numero 11 registrada no banco
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml run --rm app
+ Container ams-completo-banco-1 Running 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-run-0804109ff0e0 Creating 
+ Container ams-completo-app-run-0804109ff0e0 Created 
+resultado: visita numero 12 registrada no banco
+
+$ docker volume ls --filter name=ams-completo
+DRIVER    VOLUME NAME
+local     ams-completo_dados-banco
+
+================================================================
+PERGUNTA 4 — derrube apagando volumes (down -v)  [+ PERGUNTA 2, medida nesta subida do zero]
+================================================================
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml down -v
+ Container ams-completo-app-1 Stopping 
+ Container ams-completo-app-1 Stopped 
+ Container ams-completo-app-1 Removing 
+ Container ams-completo-app-1 Removed 
+ Container ams-completo-banco-1 Stopping 
+ Container ams-completo-banco-1 Stopped 
+ Container ams-completo-banco-1 Removing 
+ Container ams-completo-banco-1 Removed 
+ Network ams-completo_default Removing 
+ Volume ams-completo_dados-banco Removing 
+ Volume ams-completo_dados-banco Removed 
+ Network ams-completo_default Removed 
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml up -d
+ Volume ams-completo_dados-banco Creating 
+ Volume ams-completo_dados-banco Creating 
+ Network ams-completo_default Creating 
+ Network ams-completo_default Creating 
+ Volume ams-completo_dados-banco Created 
+ Volume ams-completo_dados-banco Created 
+ Network ams-completo_default Created 
+ Network ams-completo_default Created 
+ Container ams-completo-banco-1 Creating 
+ Container ams-completo-banco-1 Created 
+ Container ams-completo-app-1 Creating 
+ Container ams-completo-app-1 Created 
+ Container ams-completo-banco-1 Starting 
+ Container ams-completo-banco-1 Started 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-1 Starting 
+ Container ams-completo-app-1 Started 
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml logs app
+app-1  | resultado: visita numero 1 registrada no banco
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml run --rm app
+ Container ams-completo-banco-1 Running 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+ Container ams-completo-app-run-1e954529ef78 Creating 
+ Container ams-completo-app-run-1e954529ef78 Created 
+resultado: visita numero 2 registrada no banco
+
+--- pergunta 2: do container subir até aceitar conexão ---
+
+$ docker inspect -f '{{.State.StartedAt}}' ams-completo-banco-1
+2026-12-05T16:57:26.421993799Z
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml logs -t banco | grep -E 'ready to accept|shut down|init process complete'
+banco-1  | 2026-12-05T16:57:27.853421043Z 2026-12-05 16:57:27.853 UTC [51] LOG:  database system was shut down at 2026-12-05 16:57:27 UTC
+banco-1  | 2026-12-05T16:57:27.861848304Z 2026-12-05 16:57:27.861 UTC [48] LOG:  database system is ready to accept connections
+banco-1  | 2026-12-05T16:57:28.051840162Z waiting for server to shut down...2026-12-05 16:57:28.051 UTC [48] LOG:  received fast shutdown request
+banco-1  | 2026-12-05T16:57:28.179822364Z 2026-12-05 16:57:28.179 UTC [48] LOG:  database system is shut down
+banco-1  | 2026-12-05T16:57:28.253979511Z PostgreSQL init process complete; ready for start up.
+banco-1  | 2026-12-05T16:57:28.306354855Z 2026-12-05 16:57:28.306 UTC [64] LOG:  database system was shut down at 2026-12-05 16:57:28 UTC
+banco-1  | 2026-12-05T16:57:28.312361764Z 2026-12-05 16:57:28.312 UTC [1] LOG:  database system is ready to accept connections
+
+→ 16:57:28,312 − 16:57:26,422 = 1,89 s até o servidor DEFINITIVO aceitar conexão (na 1ª execução,
+  registrada na folha, foram 2,85 s — o tempo varia de uma subida para outra; o padrão se repete:
+  servidor temporário "ready" → shut down → init complete → servidor definitivo "ready").
+
+================================================================
+TESTE — python D04/D4-02-laboratorios-E2/teste-lab02.py infra/docker-compose.completo.yml
+================================================================
+Verificação do Laboratório 02 — o stack mínimo
+
+arquivo: infra\docker-compose.completo.yml
+
+aviso de tempo: construir e esperar o banco leva de dezenas de segundos a minutos. Não interrompa.
+
+--------------------------------------------------------------
+
+[1/3] subindo o conjunto (build + espera de saúde; pode demorar)…
+
+  ✅ serviços de pé: app, banco
+
+[2/3] rodando a aplicação pela primeira vez…
+
+  … aguardando a aplicação terminar (o banco pode estar aceitando as primeiras conexões)…
+
+  ✅ app-1  | resultado: visita numero 3 registrada no banco
+
+[3/3] derrubando (SEM apagar volumes) e subindo de novo…
+
+  ✅ a contagem cresceu (3 → 5) — o dado sobreviveu à derrubada
+
+--------------------------------------------------------------
+
+✅ critério do slide 15 cumprido — cole esta saída na entrega
+
+================================================================
+RESTAURAÇÃO — o down -v apagou também a tabela do Lab 03; refeita pelos passos dele
+================================================================
+
+$ docker compose --ansi never --progress plain -f infra/docker-compose.completo.yml up -d --wait banco
+ Network ams-completo_default Creating 
+ Network ams-completo_default Creating 
+ Network ams-completo_default Created 
+ Network ams-completo_default Created 
+ Container ams-completo-banco-1 Creating 
+ Container ams-completo-banco-1 Created 
+ Container ams-completo-banco-1 Starting 
+ Container ams-completo-banco-1 Started 
+ Container ams-completo-banco-1 Waiting 
+ Container ams-completo-banco-1 Healthy 
+
+$ python rodar-sql.py esqueleto-lab03/01-criar-a-tabela.sql
+[1/2] CREATE EXTENSION IF NOT EXISTS vector
+  ✅ CREATE EXTENSION
+[2/2] CREATE TABLE IF NOT EXISTS documentos (
+  ✅ CREATE TABLE
+✅ arquivo executado até o fim
+
+$ python rodar-sql.py vetores/carregar.sql
+[1/7] CREATE TEMP TABLE trechos_carregados (
+  ✅ CREATE TABLE
+[2/7] CREATE TEMP TABLE vetores_carregados (
+  ✅ CREATE TABLE
+[3/7] \copy trechos_carregados FROM 'oficina-trechos.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-trechos.csv → trechos_carregados
+[4/7] \copy vetores_carregados FROM 'oficina-vetores.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-vetores.csv → vetores_carregados
+[5/7] DELETE FROM documentos WHERE caminho IN (SELECT caminho FROM trechos_c…
+  ✅ DELETE 0
+[6/7] INSERT INTO documentos (caminho, trecho, criado_em, vetor)
+  ✅ INSERT 0 50
+[7/7] SELECT count(*) AS documentos_carregados FROM documentos
+  documentos_carregados
+  50                   
+✅ arquivo executado até o fim
+
+$ python rodar-sql.py esqueleto-lab03/02-indexar-e-buscar.sql
+[1/3] CREATE INDEX IF NOT EXISTS documentos_vetor_hnsw
+  ✅ CREATE INDEX
+[2/3] SELECT caminho,
+[3/3] SELECT caminho,
+✅ arquivo executado até o fim
+
+$ python teste-lab03.py
+Verificação do Laboratório 03 — o índice do meu domínio
+--------------------------------------------------------------
+[1/5] extensão de vetores…
+  ✅ extensão vector ativa
+[2/5] tabela documentos com as colunas do slide 36…
+  ✅ id, caminho, trecho, criado_em, vetor
+[3/5] cinquenta documentos carregados…
+  ✅ 50 documentos
+[4/5] o índice vetorial existe (e foi criado DEPOIS da carga)…
+  ✅ índice hnsw com vector_cosine_ops
+[5/5] a busca: cinco linhas, distância crescente, filtro por data…
+  ✅ cinco linhas, distâncias 0.000…0.400 crescentes (0.0 ms)
+  ✅ filtro por data na mesma consulta: 5 linhas, todas de 2026 (16.0 ms)
+--------------------------------------------------------------
+✅ critério do slide 41 cumprido — cole esta saída na entrega
