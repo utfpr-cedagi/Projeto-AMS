@@ -19,8 +19,9 @@ Disciplina: [[D03]] · Pasta: `D03/D3-06-comparar-versoes/`
 - `D03/D3-06-comparar-versoes/comum/`
 - `D03/D3-06-comparar-versoes/lab-06-comparar-versoes/`
 
-## Commits (2)
+## Commits (3)
 
+- 2026-12-04 [[16a33c4]] — Entrega D03_E04: N2 (protocolo de avaliação), AO1 concluída e labs D3-05 a D3-07
 - 2026-11-28 [[dc8f4b8]] — Ajusta a conclusão do lab-06 ao slide 10 e às perguntas do slide 7
 - 2026-11-28 [[c50bdf3]] — Executa o lab-06 da D3: comparação pareada das variantes da AO1
 

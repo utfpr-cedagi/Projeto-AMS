@@ -24,8 +24,9 @@ Parte de [[agent-spec]].
 - [[D2-01-peas-do-meu-agente]]
 - [[D2-08-fechar-a-n2]]
 
-## Commits que alteraram (6)
+## Commits que alteraram (7)
 
+- 2026-12-04 [[16a33c4]] — Entrega D03_E04: N2 (protocolo de avaliação), AO1 concluída e labs D3-05 a D3-07
 - 2026-12-04 [[6be46e7]] — N2 da D3: protocolo de avaliação, conjunto de espera e agent-spec revisado
 - 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-14 [[9b528e0]] — Reordena metrica primaria (acerto geral) e adapta casos ao esquema da D3

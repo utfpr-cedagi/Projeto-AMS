@@ -29,8 +29,9 @@ Disciplina: [[D03]] · Pasta: `D03/AO1/`
 - `D03/AO1/relatorio-60.md`
 - `D03/AO1/scripts/`
 
-## Commits (11)
+## Commits (12)
 
+- 2026-12-04 [[16a33c4]] — Entrega D03_E04: N2 (protocolo de avaliação), AO1 concluída e labs D3-05 a D3-07
 - 2026-12-04 [[6be46e7]] — N2 da D3: protocolo de avaliação, conjunto de espera e agent-spec revisado
 - 2026-12-04 [[2ab9659]] — AO1 concluída: comparação pareada e revisão no notebook
 - 2026-12-04 [[10157b1]] — AO1: correlação e causalidade no notebook, executado (em andamento)

@@ -7,6 +7,7 @@ branches:
   - feature/D02_E04
   - feature/D03_E01
   - feature/D03_E04
+  - feature/D04_E01
   - uv-setup
 tags:
   - commit
@@ -16,7 +17,7 @@ tags:
 # ff931af — Finaliza entregas do lab-06 e limpa labs 03-05
 
 **Data:** 2026-10-29 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
+**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
 **Pais:** [[5140aea]]
 
 Reorganiza os artefatos do lab-06 em adaptacao-ams/ (fonte, resumo,

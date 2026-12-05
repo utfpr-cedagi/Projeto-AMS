@@ -19,8 +19,9 @@ Disciplina: [[D03]] · Pasta: `D03/D3-07-fechar-a-n2/`
 - `D03/D3-07-fechar-a-n2/conferir-entrega.py`
 - `D03/D3-07-fechar-a-n2/protocolo-avaliacao-modelo.md`
 
-## Commits (1)
+## Commits (2)
 
+- 2026-12-04 [[16a33c4]] — Entrega D03_E04: N2 (protocolo de avaliação), AO1 concluída e labs D3-05 a D3-07
 - 2026-12-04 [[6be46e7]] — N2 da D3: protocolo de avaliação, conjunto de espera e agent-spec revisado
 
 <!-- manual -->

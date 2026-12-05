@@ -5,6 +5,8 @@ data: 2026-11-24
 autor: Daniel Martinhao
 branches:
   - entrega/D03_E01
+  - entrega/D03_E04
+  - main
 tags:
   - commit
   - disciplina/D03
@@ -13,7 +15,7 @@ tags:
 # efdfdba — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 
 **Data:** 2026-11-24 · **Autor:** Daniel Martinhao
-**Branches:** [[entrega-D03_E01]]
+**Branches:** [[entrega-D03_E01]], [[entrega-D03_E04]], [[main]]
 **Pais:** [[0996ef9]]
 
 - D03/AO1: ao1.py, acertos.csv, notebook 03-estatistica, relatorio-60 e dados/

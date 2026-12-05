@@ -7,6 +7,7 @@ branches:
   - feature/D02_E04
   - feature/D03_E01
   - feature/D03_E04
+  - feature/D04_E01
   - uv-setup
 tags:
   - commit
@@ -15,7 +16,7 @@ tags:
 # faca1f0 — adiciona uv.lock (gerado por uv sync)
 
 **Data:** 2026-10-03 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
+**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
 **Pais:** [[52e9fa2]]
 
 ## Arquivos (1)

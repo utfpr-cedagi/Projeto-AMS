@@ -23,8 +23,9 @@ Parte de [[agent-spec]].
 
 - [[D2-08-fechar-a-n2]]
 
-## Commits que alteraram (6)
+## Commits que alteraram (7)
 
+- 2026-12-04 [[16a33c4]] — Entrega D03_E04: N2 (protocolo de avaliação), AO1 concluída e labs D3-05 a D3-07
 - 2026-12-04 [[6be46e7]] — N2 da D3: protocolo de avaliação, conjunto de espera e agent-spec revisado
 - 2026-11-02 [[3482a9a]] — Entrega D02: PEAS, formulacao por busca, agente baseline e fechamento da N2
 - 2026-11-02 [[d608040]] — Fecha a N2 (D2-08): preenche agent-spec.md §3/§5, relatorio e analise

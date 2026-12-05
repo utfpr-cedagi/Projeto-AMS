@@ -6,6 +6,7 @@ autor: Daniel Martinhao
 branches:
   - feature/D03_E01
   - feature/D03_E04
+  - feature/D04_E01
   - uv-setup
 tags:
   - commit
@@ -14,7 +15,7 @@ tags:
 # ee5d63b — Adiciona versao xlsx da amostra, de apoio
 
 **Data:** 2026-11-07 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[uv-setup]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
 **Pais:** [[c88c959]]
 
 Mesmos dados de data/amostra/ai4i2020.csv, em xlsx pra abrir direto no

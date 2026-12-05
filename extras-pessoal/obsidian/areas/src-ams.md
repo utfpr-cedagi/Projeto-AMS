@@ -8,8 +8,10 @@ tags:
 
 Pacote instalável `src/ams/` (config, modelos, dados, API...).
 
-## Commits (9)
+## Commits (11)
 
+- 2026-12-05 [[17ddd6b]] — D4 lab 02: o stack mínimo (compose com banco, volume e healthcheck)
+- 2026-12-04 [[dd0abe8]] — D4 lab 01: o projeto AMS em container
 - 2026-11-24 [[efdfdba]] — Entrega D03_E01: AO1 (variantes A e B nos 60 casos) e labs D3-01 a D3-04
 - 2026-11-15 [[1845242]] — Torna idade_meses opcional no carregar_casos do baseline
 - 2026-11-14 [[9b528e0]] — Reordena metrica primaria (acerto geral) e adapta casos ao esquema da D3
