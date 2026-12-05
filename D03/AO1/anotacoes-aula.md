@@ -77,3 +77,49 @@ O professor reforçou o alerta que já está no enunciado: com 60 casos
 pareados, só diferenças acima de dez a doze pontos percentuais se
 distinguem de ruído estatístico. Um "não sei ainda" na devolutiva não é
 fracasso — é o que a matemática permite com esse tamanho de amostra.
+
+## Retomada para a N2 (D3, Encontro 4)
+
+O professor orientou que **tudo o que ficou pendente na AO1 deve ser
+feito e concluído para a N2**, no próprio `03-estatistica.ipynb`: o
+intervalo por reamostragem, o tamanho de amostra (item 3), a correlação e
+causalidade (item 4) e a comparação pareada (anexo da N2). Os casos
+(`casos-60.csv`) e o `acertos.csv` **não mudam**.
+
+### Leitura da variante B: por que ela erra mais
+
+Decisão do autor: **não alterar nenhum caso** para melhorar o número da B.
+Ajustar o conjunto olhando o resultado seria vazamento (o risco que o item
+8 da N2 pede para evitar), e saber explicar a piora vale mais do que
+fabricar uma melhoria.
+
+A B não é simplesmente "mais rigorosa". **Todas as 26 decisões que ela
+muda em relação à A viram "inspecionar"**, e as 14 perdas se dividem em
+dois grupos:
+
+| Perdas da B | Casos | O que aconteceu |
+|---|---:|---|
+| **Falha real rebaixada** | 8 | O certo era **parar**, a A parou, e a B mandou só **inspecionar**, porque havia uma evidência só |
+| **Falso alarme** | 6 | O certo era **seguir operando**, a A seguiu, e a B mandou **inspecionar**, por causa do histórico com 1 falha |
+
+Então a B é:
+
+- **mais rigorosa para parar**: exige 2 evidências, e por isso rebaixa 8
+  falhas reais;
+- **mais desconfiada no sinal isolado**: o histórico passou a contar com 1
+  falha, e por isso gera 6 inspeções desnecessárias.
+
+Os dois efeitos jogam a decisão para o meio, o "inspecionar". As 8 falhas
+reais rebaixadas são o erro mais grave no AMS. Em compensação, é por isso
+que a B libera menos máquinas de risco alto como "seguir": **1 de 16,
+contra 5 de 16 na A**.
+
+**Onde isso entra:**
+
+- **Comparação pareada (notebook):** a B piorou 15 pp, mas a piora vem de
+  deslocar decisões para "inspecionar", e não de liberar máquinas
+  perigosas.
+- **N2, item 2 (métrica do domínio) e item 8 (riscos):** a taxa de acerto
+  trata todo erro como igual. Contando só o erro grave (alto liberado como
+  "seguir"), a B é **melhor**. É o caso clássico de a métrica primária e a
+  métrica de segurança apontarem para lados opostos.
