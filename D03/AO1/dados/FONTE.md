@@ -18,10 +18,11 @@ inteiramente produção própria por natureza.
   completa — categorias, UDIs, fórmulas). **O arquivo original de D02 não
   foi alterado.**
 - **Casos B01–B30** (maio/2026): 30 casos novos, também tirados de
-  linhas reais do AI4I2020, gerados por um script pessoal do autor
-  (`gerador_casos.py`, lote `casos-d03-lote1.csv`). O script e o lote
-  ficam na área de estudo pessoal do autor, **fora desta entrega**; nesta
-  pasta os casos B01–B30 existem só dentro de `casos-60.csv`, e a
+  linhas reais do AI4I2020, gerados por um script do autor
+  (`gerador_casos.py`, lote `casos-d03-lote1.csv`). Desde a N2, o script
+  está nesta entrega, em `D03/AO1/scripts/gerador_casos.py`; o lote
+  original fica na área de estudo pessoal do autor, e nesta pasta os casos
+  B01–B30 existem só dentro de `casos-60.csv`, e a
   proveniência linha a linha (UDI de origem) está em `depara-60.csv`.
   Nenhum UDI real se repete entre as duas metades (o lote foi gerado
   excluindo explicitamente os UDIs de D02).
@@ -67,9 +68,19 @@ reprodutibilidade. A solução foi adaptar uma CÓPIA, só para a D03:
 
 Os três arquivos desta pasta são o resultado final e já estão
 versionados; para usar a AO1 não é preciso gerá-los de novo. Os scripts
-que os geram (`gerador_casos.py` e `adaptar_casos_lab06.py`) são
-determinísticos (seeds fixas 42 e 99), mas ficam na área pessoal do
-autor, fora desta entrega.
+que os geram são determinísticos (seeds fixas 42 e 99):
+
+- `gerador_casos.py` está nesta entrega, em `D03/AO1/scripts/` (desde a
+  N2, porque o protocolo de avaliação usa o mesmo gerador para o conjunto
+  de espera e para a ampliação da D7);
+- `adaptar_casos_lab06.py` fica na área pessoal do autor, fora desta
+  entrega (só foi usado uma vez, para adaptar os 30 casos da D2).
+
+**Para rodar o gerador, a base completa do AI4I precisa estar em
+`data/raw/ai4i2020.csv`** (rode `python scripts/baixar-dados.py` antes).
+Sem ela, o carregador do projeto (`ams.dados`) cai sozinho na amostra de
+200 linhas de `data/amostra/`, e o gerador produz outro resultado (ou não
+acha candidatos suficientes) sem avisar que a base mudou.
 
 ## Nota sobre as datas
 
@@ -88,6 +99,35 @@ normalmente dentro de cada bloco.
 data); de B01 em diante não. Para cruzar um acerto com o seu caso,
 ordene `casos-60.csv` por `data` (as 60 datas são distintas) antes de
 alinhar por posição.
+
+## Conjunto de espera (`casos-espera.csv`, N2)
+
+**Arquivos:** `casos-espera.csv` (30 casos, E01–E30, junho/2026) e
+`depara-espera.csv` (UDI de origem de cada caso). Criados em 2026-12-04,
+para a N2, **antes de qualquer avaliação sobre eles**: nenhum agente rodou
+nesses casos, e o `ao1.py` só lê `casos-60.csv`.
+
+- **Mesma receita dos casos B01–B30:** gerados pelo mesmo
+  `gerador_casos.py`, com a mesma composição (2 atípicos, 6 difíceis,
+  6 falhas fáceis, 16 seguros) e o mesmo esquema de colunas de
+  `casos-60.csv`.
+- **Sem sobreposição:** o de-para dos 60 casos foi passado ao gerador
+  (`--excluir-depara depara-60.csv`), então nenhum dos 30 UDIs se repete
+  nos 60.
+- **Semente própria:** `20261204`. O comando, determinístico (rodado três
+  vezes, saída idêntica byte a byte), com a base completa em `data/raw/`:
+
+  ```
+  python D03/AO1/scripts/gerador_casos.py \
+    --saida-casos D03/AO1/dados/casos-espera.csv \
+    --saida-depara D03/AO1/dados/depara-espera.csv \
+    --excluir-depara D03/AO1/dados/depara-60.csv \
+    --prefixo E --data-inicio 2026-06-01 --seed 20261204
+  ```
+
+- **Regra de uso** (protocolo de avaliação, seção 4): só se abre **uma vez,
+  no fim**, depois de escolhida a variante final, para confirmar ou derrubar
+  a escolha. Nenhuma variante é ajustada olhando estes casos.
 
 ## Licença e reúso
 
