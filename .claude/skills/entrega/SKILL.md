@@ -29,11 +29,20 @@ Regras de fundo: ver "Fluxo de entrega para `main`" no `CLAUDE.md` da raiz.
      pedir), seções novas/alteradas do `agent-spec.md`, e outros arquivos
      fora de `D0X/` que o lab exige (caso a caso — pergunte se houver dúvida).
    - **Não entra:** `CLAUDE.md` e `D0X/CLAUDE.md`, `.claude/`,
-     `extras-pessoal/`, `pyproject.toml`, `uv.lock`, mudanças em `scripts/`
-     ou `README.md` que só falem de `uv`, anotações de trabalho obsoletas.
+     `extras-pessoal/`, `pyproject.toml`, `uv.lock`, **`requirements.txt`**,
+     mudanças em `scripts/` ou `README.md` que só falem de `uv`, anotações
+     de trabalho obsoletas.
+   - **`requirements.txt` nunca entra.** Nas branches de trabalho ele é
+     VAZIO (existe só porque o `Dockerfile` da D4 o copia; o projeto usa
+     `uv`). A `main` tem o `requirements.txt` original do professor (950
+     bytes, commit "Initial import"), que não pode ser sobrescrito. Nunca
+     use `git checkout feature/D0X_EY -- .` nem `git add .`/`-A` aqui.
 
 3. **Criar a branch:**
    `git checkout main && git checkout -b entrega/D0X_EY`
+   Se o git recusar a troca porque o `requirements.txt` vazio (sem commit)
+   seria sobrescrito, mova o arquivo para fora antes e devolva-o ao voltar
+   para a feature.
 
 4. **Trazer o conteúdo:** `git checkout feature/D0X_EY -- <caminhos da lista "Entra">`.
 
@@ -46,7 +55,10 @@ Regras de fundo: ver "Fluxo de entrega para `main`" no `CLAUDE.md` da raiz.
    - `git status`
    - `git diff --cached --stat`
    - Um grep de segurança no staged: nada com `CLAUDE.md`, `.claude/`,
-     `extras-pessoal/`, `uv.lock`, `pyproject.toml`.
+     `extras-pessoal/`, `uv.lock`, `pyproject.toml`, `requirements.txt`.
+   - Conferir que o `requirements.txt` da `main` continua intacto:
+     `git cat-file -s HEAD:requirements.txt` deve dar 950 (e
+     `git diff --cached -- requirements.txt` deve sair vazio).
 
    Sugira rodar o agente `ams-critico` sobre o staged antes de commitar.
 

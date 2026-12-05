@@ -101,6 +101,11 @@ abre PR pra lá.
    `.claude/` (agentes e skills), anotações de trabalho já aplicadas e obsoletas, `pyproject.toml`/
    `uv.lock` e qualquer mudança em `scripts/`/`README.md` que só fale de
    `uv`.
+   **`requirements.txt` nunca vai:** nas branches de trabalho ele é vazio
+   (só existe porque o `Dockerfile` da D4 o copia; o projeto usa `uv`), e
+   a `main` tem o original do professor (950 bytes), que não pode ser
+   sobrescrito. Nunca traga a raiz inteira (`git checkout ... -- .`) nem
+   use `git add .` numa branch de entrega.
 5. Confira com `git status` / `git diff --cached --stat` antes de commitar.
 6. Abra o PR de `entrega/D0X_EY` para `main`.
 
