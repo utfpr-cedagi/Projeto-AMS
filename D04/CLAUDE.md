@@ -12,7 +12,7 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 | `D4-01-laboratorios-E1` | Lab 01 — o projeto AMS em container (`Dockerfile`, `.dockerignore`) | concluído (`dd0abe8`) |
 | `D4-02-laboratorios-E2` | Lab 02 — stack mínimo (compose, volume, healthcheck) e Lab 03 — índice do meu domínio (pgvector, HNSW) | concluídos (`17ddd6b`, `1fccae8`); registros de execução em `registro-execucao-lab0X.txt` (`5f82abf`) |
 | `D4-03-armazenamento-E2` | Demonstração 01 — armazenamento de objetos (MinIO/S3) | executada (`ebb9e88`); console web da 9001 não sobe com a imagem do pacote (causa não identificada) |
-| `D4-04-comecar-a-ao1` | Começar a AO1 | ainda não extraído |
+| `D4-04-comecar-a-ao1` | AO1 — o stack sobe em um comando | pacote extraído sem alterações (`015d268`); **entregue no repo separado `utfpr-cedagi/D4-AO1-stack`** (commit `de0777f`, projeto de referência, perfil completo) — ponteiro e decisões em `ENTREGA-AO1.md` |
 
 ## Fora de `D04/` (entram à mão na entrega)
 
@@ -40,3 +40,9 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 - **Lab 03:** a seção "vetores do SEU domínio" (`gerar-vetores.py` + tabela
   de procedência) não é exigida — confirmado com o professor em 05/12/2026.
 - `BANCO_URL` nunca impressa: os registros saem com a senha mascarada.
+- **AO1 em repositório separado (`utfpr-cedagi/D4-AO1-stack`):** o
+  `D4-04-comecar-a-ao1/` aqui nunca muda (pacote como veio); o repo novo é só
+  de entrega (branch `main`, sem `uv`/`CLAUDE.md`); o elo entre os dois é o
+  `ENTREGA-AO1.md`. Os dois stacks usam o nome de projeto `d4-stack` (o do
+  repo) e `ams-completo` (lab 02), e o banco de ambos publica a 5432: derrube
+  um antes de subir o outro.
