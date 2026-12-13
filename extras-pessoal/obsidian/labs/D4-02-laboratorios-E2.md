@@ -39,8 +39,9 @@ Disciplina: [[D04]] · Pasta: `D04/D4-02-laboratorios-E2/`
 - `D04/D4-02-laboratorios-E2/teste-lab03.py`
 - `D04/D4-02-laboratorios-E2/vetores/`
 
-## Commits (4)
+## Commits (5)
 
+- 2026-12-13 [[b45896c]] — D4 lab 03: folha de observação revisada (mediana na P4, os-015, P1)
 - 2026-12-05 [[5f82abf]] — D4 labs 02/03: registros de execução passo a passo (produção própria)
 - 2026-12-05 [[1fccae8]] — D4 lab 03: o índice do meu domínio (pgvector, HNSW, busca com filtro)
 - 2026-12-05 [[17ddd6b]] — D4 lab 02: o stack mínimo (compose com banco, volume e healthcheck)
