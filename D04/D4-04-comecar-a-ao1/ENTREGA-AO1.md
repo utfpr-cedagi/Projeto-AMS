@@ -12,7 +12,7 @@
 | Caminho | padrão, sobre o **projeto de referência** deste pacote (`projeto-referencia/`), sem alterar a aplicação |
 | Perfil | completo (seis serviços em container local) |
 | Item 5 | vetores pré-calculados da oficina (`vetores/` deste pacote), consulta própria: os-022 |
-| Moodle | arquivo de texto com o link — **enviado pelo autor em ___/12/2026** (preencher) |
+| Moodle | arquivo de texto com o link — **enviado pelo autor em 13/12/2026** |
 
 ## Por que um repositório separado
 
