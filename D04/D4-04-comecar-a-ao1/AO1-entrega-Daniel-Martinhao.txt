@@ -1,0 +1,15 @@
+CEDAGI/UTFPR - D4 Computacao em Nuvem para IA
+Atividade Orientada 1 - o meu stack sobe em um comando
+Aluno: Daniel Martinhao
+
+Repositorio: https://github.com/utfpr-cedagi/D4-AO1-stack
+Commit da entrega: de0777f (branch main)
+
+Caminho seguido: projeto padrao - o projeto de referencia fornecido no
+pacote D4-04 (liberado em aula em 05/12), caminho padrao, perfil completo.
+
+Item 5: vetores pre-calculados da oficina, com uma consulta propria (os-022).
+
+Como subir, as variaveis e a explicacao escrita: infra/README.md
+Saidas reais da execucao (verificador, busca, teste com servico parado,
+clone limpo): pasta evidencias/
