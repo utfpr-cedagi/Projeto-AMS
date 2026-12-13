@@ -13,7 +13,8 @@ exploração estão em `exploracao-lab03-1-sem-indice.sql` e
 
 **1. Os cinco mais próximos fazem sentido para um humano?**
 
-Leia as cinco frases que voltaram. Para cada uma: ( ) faz  ( ) não faz
+Leia as cinco frases que voltaram (a coluna "faz sentido?" da tabela abaixo
+responde uma a uma).
 O trecho que você esperava ver e não veio: `brutos/os-004.txt` — "Dificuldade de partida a frio; motor exige várias tentativas pela manhã antes de entrar em funcionamento."
 
 Referência (`os-003`): *"O carro do cliente não pega de manhã, só depois que
@@ -104,6 +105,8 @@ tabela de procedência que o enunciado diz que mais se esquecem.
 **4. Quanto tempo a consulta leva com e sem índice?**
 
 Sem índice: **≈ 0,08 ms** · Com índice: **≈ 0,06 ms**
+(mediana de três execuções cada — a diferença entre os dois é ruído, não
+ganho do índice: os dois planos são `Seq Scan`, ver abaixo)
 (Sem ideia de como medir? `EXPLAIN ANALYZE` na frente da consulta.)
 O número decepcionou? É o que o slide anterior afirmou que ia acontecer
 nesta escala — e o enunciado avisou.
@@ -174,8 +177,8 @@ referência (os-003 é de 2025).
 2. **Amortecedor e pneu como vizinhos de "carro não pega".** Três dos quatro
    vizinhos (os-025, os-048, os-010) são de suspensão e rodas, sem relação
    com partida. Já o os-015 ("bateria nova descarregando"), que conversa com
-   o "já trocou bateria" da referência, só apareceu quando o filtro de data
-   abriu espaço — na 6ª posição sem filtro. As distâncias entre os vizinhos
+   o "já trocou bateria" da referência, estava logo fora do top-5 (6ª posição
+   sem filtro, a 0,410) e entrou quando o filtro de data tirou os de 2025. As distâncias entre os vizinhos
    são muito próximas (0,349 a 0,414): nesta faixa, a ordem entre eles diz
    pouco.
 
