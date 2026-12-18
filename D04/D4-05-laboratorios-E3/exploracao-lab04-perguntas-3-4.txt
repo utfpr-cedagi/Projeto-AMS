@@ -1,3 +1,6 @@
+# Produção própria (não é do pacote): perguntas 3 e 4 da folha do lab 04,
+# com um cliente Python contra 127.0.0.1:8000/decidir. Rodado em 18/12/2026.
+
 === Pergunta 3 — entrada gigante (campo texto)
 memória da api antes: 44.97MiB / 5.786GiB
 

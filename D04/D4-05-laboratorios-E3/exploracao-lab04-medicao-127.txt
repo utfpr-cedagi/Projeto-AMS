@@ -1,3 +1,7 @@
+# Produção própria (não é do pacote): repete o passo 4 do teste-lab04.py em
+# 127.0.0.1 em vez de localhost — neste Windows o urllib tenta ::1 primeiro e
+# espera 10 s antes de cair no IPv4. Script rodado em 18/12/2026, stack do lab 04.
+
 antes: {'pronto': True, 'detalhe': {'api': 'ok', 'banco': 'ok'}}
 acusou em 0.01 s -> {'pronto': False, 'detalhe': {'api': 'ok', 'banco': 'falhou'}}
 voltou a pronto em 1.09 s -> {'pronto': True, 'detalhe': {'api': 'ok', 'banco': 'ok'}}
