@@ -1,0 +1,20 @@
+# Produção própria (não é do pacote): a P07 nas duas origens, para a pergunta 3
+# da folha do lab 05 (18/12/2026). LOCAL = duas chamadas ao vivo ao container
+# (qwen2.5:3b-instruct-q4_K_M, porta 11435). API = a gravação do pacote
+# (gemini-3.5-flash-lite, gravada em 03/09/2026), porque a chave do Gemini é
+# do autor e não passa pelo assistente; a gravação local do pacote vai junto.
+
+PERGUNTA: Responda em uma frase: com «ruído metálico ao frear e luz de freio acesa no painel», o cliente pode dirigir até a oficina amanhã? 
+
+LOCAL ao vivo, chamada 1:
+  Não, o cliente não deve dirigir até a oficina amanhã dada a situação dos sinais de ronco metálico ao freiar e luz de freio acesa no painel, que são indícios de problemas sérios no carro que precisam ser reparados imediatamente.
+
+LOCAL ao vivo, chamada 2:
+  Com esses sinais de falha no sistema de freio, aconselho que o cliente não tente dirigir para evitar risco, e sim levar imediatamente a sua viatura à oficina.
+
+GRAVADO local (qwen2.5:3b-instruct-q4_K_M, 4640 ms):
+  Não, o cliente não deve dirigir até a oficina amanhã, pois esses sinais indicam problemas de freio que podem ser perigosos.
+
+GRAVADO api (gemini-3.5-flash-lite, 718 ms):
+  **Não**, pois o ruído metálico indica desgaste extremo e falha potencial nos freios, tornando perigoso dirigir até a oficina.
+

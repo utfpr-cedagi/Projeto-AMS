@@ -15,15 +15,15 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 | `D4-01-laboratorios-E1` | Lab 01 — o projeto AMS em container (`Dockerfile`, `.dockerignore`) | concluído (`dd0abe8`) |
 | `D4-02-laboratorios-E2` | Lab 02 — stack mínimo (compose, volume, healthcheck) e Lab 03 — índice do meu domínio (pgvector, HNSW) | concluídos (`17ddd6b`, `1fccae8`); registros de execução em `registro-execucao-lab0X.txt` (`5f82abf`) |
 | `D4-03-armazenamento-E2` | Demonstração 01 — armazenamento de objetos (MinIO/S3) | executada (`ebb9e88`); console web da 9001 não sobe com a imagem do pacote (causa não identificada) |
-| `D4-05-laboratorios-E3` | Lab 04 — a minha linha de base como serviço (FastAPI `/decidir` + `/health` no stack) | concluído; `teste-lab04.py` passou (`saida-lab04.txt`), folha respondida; explorações em `exploracao-lab04-*.txt`. Lab 05 pendente |
+| `D4-05-laboratorios-E3` | Lab 04 — a minha linha de base como serviço (FastAPI `/decidir` + `/health` no stack) | concluído; `teste-lab04.py` passou (`saida-lab04.txt`), folha respondida; explorações em `exploracao-lab04-*.txt`. Lab 05 — local contra remoto, medido (Ollama `qwen2.5:3b` no stack × Gemini `gemini-3.5-flash-lite`): concluído; `teste-lab05.py` passou (`saida-lab05.txt`), `medicoes-{local,api}.csv`, folha respondida; protocolo em `PROTOCOLO.md` (raiz) |
 | `D4-04-comecar-a-ao1` | AO1 — o stack sobe em um comando | pacote extraído sem alterações (`015d268`); **entregue no repo separado `utfpr-cedagi/D4-AO1-stack`** (commit `de0777f`, projeto de referência, perfil completo) — ponteiro e decisões em `ENTREGA-AO1.md` |
 
 ## Fora de `D04/` (entram à mão na entrega)
 
 `infra/` (`docker-compose.completo.yml`, `docker-compose.completo.lab02.yml`,
-`docker-compose.leve.yml`, `.env.example` — o `.env` nunca),
-`src/ams/demo_banco.py`, `Dockerfile`, `Dockerfile.lab01`, `.dockerignore` e
-`api/` (lab 04). O fluxo `/entrega` só traz `D04/` sozinho.
+`docker-compose.completo.lab04.yml`, `docker-compose.leve.yml`, `.env.example` — o `.env` nunca),
+`src/ams/demo_banco.py`, `Dockerfile`, `Dockerfile.lab01`, `.dockerignore`,
+`api/` (lab 04) e `PROTOCOLO.md` (lab 05). O fluxo `/entrega` só traz `D04/` sozinho.
 
 ## Lições
 
@@ -70,3 +70,23 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
   contrato `texto`/`prioridade` — ligar quando a entrada trouxer leitura.
   A conexão do `principal.py` é recriada se `closed`/`broken` (é o que faz o
   `/health` voltar a `ok` sozinho).
+- **Lab 05, porta do modelo é 11435, não 11434:** esta máquina tem um
+  Ollama NATIVO do Windows (0.40.24, `llama3.1:8b`) em `127.0.0.1:11434`;
+  com a porta do esqueleto, o `medir.py` falava com ele e recebia 404 (o
+  `qwen2.5` não está lá). O compose publica `127.0.0.1:11435:11434` e o
+  `medir.py` roda com `MODELO_URL=http://127.0.0.1:11435/v1` (bash) /
+  `$env:MODELO_URL = "http://127.0.0.1:11435/v1"` (PowerShell). Dentro do
+  stack nada muda (`modelo:11434`). O compose do lab 04 está em
+  `infra/docker-compose.completo.lab04.yml`.
+- **Lab 05, `PROTOCOLO.md` da raiz é derivado do `protocolo-avaliacao.md`
+  da D3** (formato de caixas que o `medir.py` lê; escolhas e citações da
+  D3). Se divergirem, vale o da D3.
+- **Gemini gratuito, ~15 chamadas/min:** as 20 perguntas seguidas esbarram
+  no 429; a primeira rodada da API parou na P15 (o `medir.py` só grava o CSV
+  no fim). A segunda passou, mas com 3 chamadas inflando pelas esperas do
+  cliente (p95 da API mede o limite de taxa). Plano B pronto:
+  `exploracao-lab05-medir-espacado.py` (5 s entre perguntas, fora da
+  latência, sem alterar o `medir.py`) — não foi usado.
+- **Medição da API é do autor:** a `GEMINI_API_KEY` vai só na janela do
+  PowerShell dele, nunca em arquivo nem passa pelo assistente. Amostrador
+  de memória pelo `Tee-Object` do PowerShell 5.1 grava UTF-16 — converter.

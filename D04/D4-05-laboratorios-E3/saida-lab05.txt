@@ -1,0 +1,21 @@
+Verificação do Laboratório 05 — local contra remoto, medido
+--------------------------------------------------------------
+
+[1/5] os dois conjuntos de vinte medições…
+  ✅ medicoes-local.csv: vinte medições
+  ✅ medicoes-api.csv: vinte medições
+
+[2/5] as origens, entre si e contra o que cada arquivo declara…
+  ✅ duas origens diferentes: local × api
+
+[3/5] o protocolo (PROTOCOLO.md)…
+  ✅ quatro campos preenchidos (C:\temp\UTFPR\Projeto-AMS\PROTOCOLO.md)
+
+[4/5] os percentis, refeitos aqui com a definição declarada…
+  ✅ medicoes-local.csv: p50=7631.5 ms, p95=19454.7 ms — batem com a definição 'interpolado'
+  ✅ medicoes-api.csv: p50=898.0 ms, p95=3308.1 ms — batem com a definição 'interpolado'
+
+[5/5] a premissa de concorrência…
+  ✅ declarada por escrito: 1 chamada por vez
+--------------------------------------------------------------
+✅ critério do slide 27 cumprido — cole esta saída na entrega
