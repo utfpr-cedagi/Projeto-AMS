@@ -64,6 +64,14 @@ processo por 8 s; algumas chamadas dessas em paralelo derrubam o serviço. O
 conserto é limitar o campo (`Field(max_length=...)`, que vira 422 com
 mensagem clara) e o tamanho do corpo antes da aplicação (proxy/servidor).
 
+> **Depois da medição:** o limite entrou em `api/principal.py`
+> (`texto: str = Field(max_length=10_000)`, o mesmo valor do gabarito do
+> professor). A resposta acima fica como foi observada, sem o limite.
+> Conferido com o `TestClient` do FastAPI: 10 000 caracteres → 200;
+> 10 001 → `422 {"type":"string_too_long","loc":["body","texto"],"msg":"String should have at most 10000 characters", ...}`.
+> O corpo inteiro ainda é lido antes da validação; o limite do corpo no
+> servidor/proxy continua pendente para quando o serviço for publicado.
+
 &nbsp;
 
 **4. Envie um campo com o tipo errado. A mensagem ajuda?**

@@ -16,7 +16,7 @@ import os
 
 import psycopg
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .adaptador_baseline import decidir
 from .ferramentas import roteador  # o roteador de ferramentas: pronto, ligado e vazio
@@ -28,7 +28,11 @@ app.include_router(roteador)
 # ── os dois modelos — é deles que a documentação nasce sozinha ───────────────
 
 class Caso(BaseModel):
-    texto: str
+    # Limite de tamanho (folha do lab 04, pergunta 3): sem ele, a rota aceitou
+    # 200 MB, respondeu 200 em 8 s e triplicou a memória do container. Uma
+    # descrição de ordem de serviço tem centenas de caracteres; acima de 10 mil
+    # a rota devolve 422 antes de chamar o adaptador. Mesmo valor do gabarito.
+    texto: str = Field(max_length=10_000)
     prioridade: int = 3
 
 
