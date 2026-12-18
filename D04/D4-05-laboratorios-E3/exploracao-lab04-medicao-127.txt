@@ -1,0 +1,3 @@
+antes: {'pronto': True, 'detalhe': {'api': 'ok', 'banco': 'ok'}}
+acusou em 0.01 s -> {'pronto': False, 'detalhe': {'api': 'ok', 'banco': 'falhou'}}
+voltou a pronto em 1.09 s -> {'pronto': True, 'detalhe': {'api': 'ok', 'banco': 'ok'}}

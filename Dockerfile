@@ -32,11 +32,15 @@ COPY --from=construcao /instalado /usr/local
 
 # ┌ PREENCHER 4 ┐ Copiar o seu código (uma linha):
 COPY src/ ./src/
+# Laboratório 04 (D4-E3): a pasta da API ao lado do código.
+COPY api/ ./api/
 
 # ┌ PREENCHER 5 ┐ Dizer ao Python onde o seu código está (o WORKDIR é /app,
 # o código está em /app/src — uma linha ENV):
 ENV PYTHONPATH=/app/src
 
-# ┌ PREENCHER 6 ┐ O comando que executa a demonstração do módulo — a que
-# imprime a linha começando com "resultado:" (veja o enunciado, seção 0):
-CMD ["python", "-m", "ams.exemplo"]
+# Laboratório 04 (D4-E3, seção 0, item 3): o comando final sobe a API.
+# SUBSTITUI o CMD do laboratório 01 (que imprimia uma linha e terminava —
+# guardado em Dockerfile.lab01). 0.0.0.0 de propósito: quem chama está fora
+# do container.
+CMD ["uvicorn", "api.principal:app", "--host", "0.0.0.0", "--port", "8000"]

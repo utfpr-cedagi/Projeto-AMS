@@ -1,6 +1,9 @@
 # D04 — Computação em Nuvem para IA
 
-Branch de trabalho: `feature/D04_E01` (nasceu do `uv-setup`). Cada pasta
+Branches de trabalho: `feature/D04_E01` (nasceu do `uv-setup`; labs 01–03,
+demonstração e AO1) e `feature/D04_E03` (labs 04 e 05) — esta nasceu da
+`feature/D04_E01`, **não** do `uv-setup`, porque a D4 ainda não fechou e o
+lab 04 estende o Dockerfile e o compose que só existem lá. Cada pasta
 `D4-0N-...` fica na estrutura exata do pacote do professor, sem subpasta de
 produção própria (mesma decisão da D03); o que é próprio está nomeado
 (`exploracao-*`, `registro-execucao-*`) e dito no topo de cada arquivo.
@@ -12,13 +15,15 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 | `D4-01-laboratorios-E1` | Lab 01 — o projeto AMS em container (`Dockerfile`, `.dockerignore`) | concluído (`dd0abe8`) |
 | `D4-02-laboratorios-E2` | Lab 02 — stack mínimo (compose, volume, healthcheck) e Lab 03 — índice do meu domínio (pgvector, HNSW) | concluídos (`17ddd6b`, `1fccae8`); registros de execução em `registro-execucao-lab0X.txt` (`5f82abf`) |
 | `D4-03-armazenamento-E2` | Demonstração 01 — armazenamento de objetos (MinIO/S3) | executada (`ebb9e88`); console web da 9001 não sobe com a imagem do pacote (causa não identificada) |
+| `D4-05-laboratorios-E3` | Lab 04 — a minha linha de base como serviço (FastAPI `/decidir` + `/health` no stack) | concluído; `teste-lab04.py` passou (`saida-lab04.txt`), folha respondida; explorações em `exploracao-lab04-*.txt`. Lab 05 pendente |
 | `D4-04-comecar-a-ao1` | AO1 — o stack sobe em um comando | pacote extraído sem alterações (`015d268`); **entregue no repo separado `utfpr-cedagi/D4-AO1-stack`** (commit `de0777f`, projeto de referência, perfil completo) — ponteiro e decisões em `ENTREGA-AO1.md` |
 
 ## Fora de `D04/` (entram à mão na entrega)
 
-`infra/` (`docker-compose.completo.yml`, `docker-compose.leve.yml`,
-`.env.example` — o `.env` nunca), `src/ams/demo_banco.py`, `Dockerfile` e
-`.dockerignore`. O fluxo `/entrega` só traz `D04/` sozinho.
+`infra/` (`docker-compose.completo.yml`, `docker-compose.completo.lab02.yml`,
+`docker-compose.leve.yml`, `.env.example` — o `.env` nunca),
+`src/ams/demo_banco.py`, `Dockerfile`, `Dockerfile.lab01`, `.dockerignore` e
+`api/` (lab 04). O fluxo `/entrega` só traz `D04/` sozinho.
 
 ## Lições
 
@@ -46,3 +51,22 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
   `ENTREGA-AO1.md`. Os dois stacks usam o nome de projeto `d4-stack` (o do
   repo) e `ams-completo` (lab 02), e o banco de ambos publica a 5432: derrube
   um antes de subir o outro.
+- **Lab 04 substitui arquivos dos labs 01/02 — cópias guardadas:** o `CMD` do
+  `Dockerfile` passou a subir o uvicorn (o do lab 01 está em
+  `Dockerfile.lab01`; o `teste-lab01.py` só passa com ele) e o compose
+  completo trocou o serviço `app` (`demo_banco`) pelo `api` (o do lab 02 está
+  em `infra/docker-compose.completo.lab02.yml`, para o `teste-lab02.py`). Os
+  dois composes usam o nome `ams-completo`, o mesmo volume e a 5432: suba um
+  OU o outro.
+- **`localhost` no Python deste Windows custa 10 s:** o `urllib` tenta `::1`
+  primeiro e só cai no IPv4 depois do timeout. O "10 segundos" que o
+  `teste-lab04.py` imprime é esse atraso do cliente; em `127.0.0.1` a rota
+  acusa a queda do banco na primeira chamada (0,01 s). Para medir à mão, use
+  `127.0.0.1`. O `curl` do Git Bash manda acento em outro encoding (corpo
+  vira 400 "error parsing the body") — cliente Python para JSON com acento.
+- **Lab 04, adaptador:** `api/adaptador_baseline.py` decide por
+  `prioridade` + palavras-chave do `texto` (NR-10/12/35), com as três ações
+  do `ams.baseline` (D02); a linha de base por sensores não roda com o
+  contrato `texto`/`prioridade` — ligar quando a entrada trouxer leitura.
+  A conexão do `principal.py` é recriada se `closed`/`broken` (é o que faz o
+  `/health` voltar a `ok` sozinho).

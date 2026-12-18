@@ -1,68 +1,55 @@
-# docker-compose.completo.yml — Laboratório 02 (D4-E2, slides 15 e 16).
+# docker-compose.completo.yml — Laboratório 04 (D4-E3, item 4 do slide 9):
+# o serviço da API ao lado do banco.
 #
-# Dois serviços: o banco e a SUA imagem de ontem. As marcações ┌ PREENCHER ┐
-# dizem o que falta; nada mais muda. O arquivo do perfil leve, ao lado, traz a
-# versão dele para leitura — o que muda entre os perfis é uma linha do ambiente.
+# Parte do esqueleto do lab 04 sobre o arquivo do laboratório 02. O arquivo do
+# lab 02, como estava (com o serviço `app` da demonstração), está guardado em
+# docker-compose.completo.lab02.yml — os dois usam o mesmo nome de projeto,
+# volume e porta: suba um OU o outro.
 #
-# Subida:  docker compose -f infra/docker-compose.completo.yml up --build -d
+# Subida, da raiz do projeto:
+#   docker compose -f infra/docker-compose.completo.yml --env-file infra/.env up --build -d
 
-# ┌ PREENCHER 1 ┐ O nome do projeto, declarado — sem isto o Compose deduz o
-# nome da pasta. O do arquivo do perfil leve precisa ser DIFERENTE deste
-# (o enunciado diz por que; você vai ver o sintoma em breve se não for):
+# O MESMO nome do laboratório 02 — nome deduzido da pasta é o acidente que faz
+# um conjunto substituir o outro sem ninguém perceber.
 name: ams-completo
 
 services:
   banco:
-    # A versão é FIXA, e não por acaso: `latest` muda embaixo de você. Esta é
-    # a versão que o pacote de abertura mandou baixar na véspera.
+    # O serviço do laboratório 02, como estava.
     image: pgvector/pgvector:0.8.6-pg16
-    # Laboratório 03: publica a porta SÓ para esta máquina (127.0.0.1), para o
-    # rodar-sql.py e o teste-lab03.py — que rodam FORA do conjunto — alcançarem
-    # o banco em localhost:5432. Sem o 127.0.0.1 o banco ficaria exposto à
-    # rede local. A app continua usando o nome do serviço (banco).
+    # Laboratório 03: porta publicada SÓ para esta máquina (127.0.0.1), para
+    # o rodar-sql.py e o teste-lab03.py, que rodam fora do conjunto. A API
+    # continua usando o nome do serviço (banco).
     ports: ["127.0.0.1:5432:5432"]
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: projeto
-    # ┌ PREENCHER 2 ┐ O volume nomeado, montado em /var/lib/postgresql/data —
-    # é ele que guarda o dado fora do ciclo de vida do container:
     volumes:
       - dados-banco:/var/lib/postgresql/data
-    # ┌ PREENCHER 3 ┐ A verificação de saúde: um comando que responde rápido
-    # (o banco tem um próprio, o pg_isready), com intervalo e número de
-    # tentativas:
     healthcheck:
-      # -h localhost força o teste pela REDE (TCP), a mesma entrada que a app
-      # usa. Sem -h, o pg_isready testa o socket local — e na primeira subida
-      # o servidor TEMPORÁRIO da inicialização abre só o socket, o que daria
-      # "pronto" antes de o banco aceitar conexão pela rede. Aqui `localhost`
-      # está certo: o healthcheck roda DENTRO do container do banco.
+      # -h localhost força o teste pela REDE (TCP) — ver a lição no
+      # D04/CLAUDE.md. Aqui `localhost` está certo: o healthcheck roda DENTRO
+      # do container do banco.
       test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d projeto"]
       interval: 2s
       timeout: 3s
       retries: 30
     restart: unless-stopped
 
-  app:
-    # A sua imagem de ontem, construída a partir da raiz do projeto —
-    # este arquivo mora em infra/, então o contexto é a pasta de cima.
+  api:
     build:
       context: ..
-    # A demonstração do enunciado, seção 0, no pacote do AMS (`ams`).
-    command: ["python", "-m", "ams.demo_banco"]
+      dockerfile: Dockerfile
     environment:
-      # A linha que dá nome ao laboratório: `banco` é o NOME DO SERVIÇO, e é
-      # por este nome — não por localhost, não por porta publicada — que a
-      # aplicação o alcança na rede interna do Compose.
+      # `banco` é o NOME DO SERVIÇO acima — não localhost: dentro do
+      # container da API, localhost é o próprio container.
       BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+    ports:
+      - "8000:8000"
     depends_on:
       banco:
-        # ┌ PREENCHER 4 ┐ A condição que espera a SAÚDE do banco, e não apenas
-        # que o processo dele tenha começado:
+        # Espera a SAÚDE do banco, não só o processo dele ter começado.
         condition: service_healthy
-    restart: "no"
 
-# O volume nomeado declarado no nível de cima: o Compose o cria na primeira
-# subida e o preserva no `down` — só o `down -v` o apaga.
 volumes:
   dados-banco:

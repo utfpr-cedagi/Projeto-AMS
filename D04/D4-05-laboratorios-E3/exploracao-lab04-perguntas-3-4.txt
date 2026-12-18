@@ -1,0 +1,25 @@
+=== Pergunta 3 — entrada gigante (campo texto)
+memória da api antes: 44.97MiB / 5.786GiB
+
+1 MB (1,048,602 bytes): HTTP 200 em 0.11 s
+  resposta: {"decisao":"parar_para_manutencao — bloquear e etiquetar (LOTO) antes de intervir","fonte":"linha de base AMS (regras por prioridade e texto)","normas":["NR-12"]}
+  memória da api depois: 45.25MiB / 5.786GiB
+
+50 MB (52,428,828 bytes): HTTP 200 em 1.88 s
+  resposta: {"decisao":"parar_para_manutencao — bloquear e etiquetar (LOTO) antes de intervir","fonte":"linha de base AMS (regras por prioridade e texto)","normas":["NR-12"]}
+  memória da api depois: 45.19MiB / 5.786GiB
+
+200 MB (209,715,228 bytes): HTTP 200 em 8.39 s
+  resposta: {"decisao":"parar_para_manutencao — bloquear e etiquetar (LOTO) antes de intervir","fonte":"linha de base AMS (regras por prioridade e texto)","normas":["NR-12"]}
+  memória da api depois: 146.3MiB / 5.786GiB
+
+=== Pergunta 4 — campo com o tipo errado
+
+prioridade como texto: enviado {"texto": "Ruído metálico ao frear", "prioridade": "alta"}
+  HTTP 422: {"detail":[{"type":"int_parsing","loc":["body","prioridade"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"alta"}]}
+
+texto como número: enviado {"texto": 123, "prioridade": 2}
+  HTTP 422: {"detail":[{"type":"string_type","loc":["body","texto"],"msg":"Input should be a valid string","input":123}]}
+
+texto ausente: enviado {"prioridade": 2}
+  HTTP 422: {"detail":[{"type":"missing","loc":["body","texto"],"msg":"Field required","input":{"prioridade":2}}]}
