@@ -1,0 +1,55 @@
+# docker-compose.completo.yml — Laboratório 04 (D4-E3, item 4 do slide 9):
+# o serviço da API ao lado do banco.
+#
+# Parte do esqueleto do lab 04 sobre o arquivo do laboratório 02. O arquivo do
+# lab 02, como estava (com o serviço `app` da demonstração), está guardado em
+# docker-compose.completo.lab02.yml — os dois usam o mesmo nome de projeto,
+# volume e porta: suba um OU o outro.
+#
+# Subida, da raiz do projeto:
+#   docker compose -f infra/docker-compose.completo.yml --env-file infra/.env up --build -d
+
+# O MESMO nome do laboratório 02 — nome deduzido da pasta é o acidente que faz
+# um conjunto substituir o outro sem ninguém perceber.
+name: ams-completo
+
+services:
+  banco:
+    # O serviço do laboratório 02, como estava.
+    image: pgvector/pgvector:0.8.6-pg16
+    # Laboratório 03: porta publicada SÓ para esta máquina (127.0.0.1), para
+    # o rodar-sql.py e o teste-lab03.py, que rodam fora do conjunto. A API
+    # continua usando o nome do serviço (banco).
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: projeto
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      # -h localhost força o teste pela REDE (TCP) — ver a lição no
+      # D04/CLAUDE.md. Aqui `localhost` está certo: o healthcheck roda DENTRO
+      # do container do banco.
+      test: ["CMD-SHELL", "pg_isready -h localhost -U postgres -d projeto"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      # `banco` é o NOME DO SERVIÇO acima — não localhost: dentro do
+      # container da API, localhost é o próprio container.
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+    ports:
+      - "8000:8000"
+    depends_on:
+      banco:
+        # Espera a SAÚDE do banco, não só o processo dele ter começado.
+        condition: service_healthy
+
+volumes:
+  dados-banco:

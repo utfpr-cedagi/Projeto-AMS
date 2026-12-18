@@ -1,10 +1,16 @@
-# docker-compose.completo.yml — Laboratório 04 (D4-E3, item 4 do slide 9):
-# o serviço da API ao lado do banco.
+# docker-compose.completo.yml — Laboratório 05 (D4-E3, item 1 do slide 27):
+# o serviço de modelo entra no conjunto, ao lado do banco e da API.
 #
-# Parte do esqueleto do lab 04 sobre o arquivo do laboratório 02. O arquivo do
-# lab 02, como estava (com o serviço `app` da demonstração), está guardado em
-# docker-compose.completo.lab02.yml — os dois usam o mesmo nome de projeto,
-# volume e porta: suba um OU o outro.
+# Parte do arquivo do lab 04 (guardado em docker-compose.completo.lab04.yml)
+# com o que o esqueleto do lab 05 acrescenta: o serviço `modelo`, as duas
+# variáveis da API para falar com ele e a dependência com condição de saúde.
+# O do lab 02 (com o serviço `app` da demonstração) está em
+# docker-compose.completo.lab02.yml. Os três usam o mesmo nome de projeto,
+# volume e porta do banco: suba um OU outro.
+#
+# O serviço do modelo sobe VAZIO: o modelo (qwen2.5:3b-instruct-q4_K_M,
+# 1,9 GB) se baixa depois, de dentro dele:
+#   docker compose -f infra/docker-compose.completo.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M
 #
 # Subida, da raiz do projeto:
 #   docker compose -f infra/docker-compose.completo.yml --env-file infra/.env up --build -d
@@ -36,6 +42,27 @@ services:
       retries: 30
     restart: unless-stopped
 
+  modelo:
+    # A versão FIXADA que a véspera baixou — `latest` muda embaixo de você.
+    image: ollama/ollama:0.33.2
+    # Volume nomeado: sem ele, o modelo baixado some quando o conjunto cai.
+    volumes:
+      - dados-modelo:/root/.ollama
+    # Só para esta máquina: o medir.py roda FORA do conjunto e alcança o
+    # serviço por aqui; o modelo não precisa ser visto pela rede.
+    # Porta 11435 (e não a 11434 do esqueleto) porque esta máquina já tem um
+    # Ollama NATIVO do Windows escutando em 127.0.0.1:11434 — com a 11434, o
+    # medir.py falava com ele (sem o qwen2.5) e recebia 404. Por isso o
+    # medir.py roda com MODELO_URL=http://127.0.0.1:11435/v1. Dentro do
+    # conjunto nada muda: a API fala com modelo:11434.
+    ports: ["127.0.0.1:11435:11434"]
+    healthcheck:
+      # `ollama list` só responde quando o serviço aceita trabalho.
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
   api:
     build:
       context: ..
@@ -44,12 +71,19 @@ services:
       # `banco` é o NOME DO SERVIÇO acima — não localhost: dentro do
       # container da API, localhost é o próprio container.
       BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+      # A troca local ↔ remoto é configuração (slide 25). `modelo` é de novo
+      # o NOME DO SERVIÇO, não localhost.
+      MODELO_ORIGEM: local
+      MODELO_URL: http://modelo:11434/v1
     ports:
       - "8000:8000"
     depends_on:
       banco:
         # Espera a SAÚDE do banco, não só o processo dele ter começado.
         condition: service_healthy
+      modelo:
+        condition: service_healthy
 
 volumes:
   dados-banco:
+  dados-modelo:

@@ -1,0 +1,28 @@
+Medição do Laboratório 05 — origem local
+aviso de tempo: vinte perguntas em um modelo local de 3 bilhões em processador comum levam alguns minutos. Não interrompa.
+--------------------------------------------------------------
+protocolo: C:\temp\UTFPR\Projeto-AMS\PROTOCOLO.md — {'unidade': 'tokens', 'latencia': 'só a chamada', 'percentis': 'interpolado', 'premissa': '1 chamada por vez'}
+  P01   13672 ms    47 caracteres  (local)
+  P02    4671 ms   140 caracteres  (local)
+  P03    9375 ms   240 caracteres  (local)
+  P04    9030 ms   277 caracteres  (local)
+  P05   19375 ms   626 caracteres  (local)
+  P06    9953 ms   442 caracteres  (local)
+  P07    3719 ms   133 caracteres  (local)
+  P08    5015 ms   119 caracteres  (local)
+  P09   11217 ms   424 caracteres  (local)
+  P10    4360 ms   168 caracteres  (local)
+  P11    7280 ms   278 caracteres  (local)
+  P12    7983 ms   303 caracteres  (local)
+  P13    1516 ms    47 caracteres  (local)
+  P14    2905 ms   108 caracteres  (local)
+  P15    5671 ms   168 caracteres  (local)
+  P16    4141 ms   115 caracteres  (local)
+  P17    4936 ms   168 caracteres  (local)
+  P18    9030 ms   326 caracteres  (local)
+  P19   20969 ms   798 caracteres  (local)
+  P20   17250 ms   583 caracteres  (local)
+--------------------------------------------------------------
+✅ vinte medições gravadas em medicoes-local.csv (20 chamadas feitas)
+   p50 = 7631.5 ms    p95 = 19454.7 ms    (definição: interpolado; premissa: 1 chamada por vez)
+   repita com --origem api e rode o teste-lab05.py da pasta do laboratório
