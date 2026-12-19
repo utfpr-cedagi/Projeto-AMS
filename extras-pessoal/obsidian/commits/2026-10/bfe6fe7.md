@@ -8,6 +8,7 @@ branches:
   - feature/D03_E01
   - feature/D03_E04
   - feature/D04_E01
+  - feature/D04_E03
   - uv-setup
 tags:
   - commit
@@ -17,7 +18,7 @@ tags:
 # bfe6fe7 — Re-rotula consultas_ams.py (D2-03/04/05) pro domínio de manutenção segura
 
 **Data:** 2026-10-24 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
+**Branches:** [[feature-D02_E04]], [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[feature-D04_E03]], [[uv-setup]]
 **Pais:** [[71c7d99]]
 
 - Troca o vocabulário de produção/estoque (peças vendidas, insumos,

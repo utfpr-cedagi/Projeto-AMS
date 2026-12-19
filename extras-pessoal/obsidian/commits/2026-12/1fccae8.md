@@ -5,6 +5,7 @@ data: 2026-12-05
 autor: Daniel Martinhao
 branches:
   - feature/D04_E01
+  - feature/D04_E03
 tags:
   - commit
   - disciplina/D04
@@ -13,7 +14,7 @@ tags:
 # 1fccae8 — D4 lab 03: o índice do meu domínio (pgvector, HNSW, busca com filtro)
 
 **Data:** 2026-12-05 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D04_E01]]
+**Branches:** [[feature-D04_E01]], [[feature-D04_E03]]
 **Pais:** [[17ddd6b]]
 
 - esqueleto-lab03: extensão vector, tabela documentos vector(384),

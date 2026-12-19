@@ -7,6 +7,7 @@ branches:
   - feature/D03_E01
   - feature/D03_E04
   - feature/D04_E01
+  - feature/D04_E03
   - uv-setup
 tags:
   - commit
@@ -16,7 +17,7 @@ tags:
 # ea70f1e — Preenche relatorio-dado.md do D3-03 (estatistica descritiva)
 
 **Data:** 2026-11-07 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
+**Branches:** [[feature-D03_E01]], [[feature-D03_E04]], [[feature-D04_E01]], [[feature-D04_E03]], [[uv-setup]]
 **Pais:** [[dca31b6]]
 
 Decisoes caso a caso sobre os 25 extremos marcados (mantidos todos,

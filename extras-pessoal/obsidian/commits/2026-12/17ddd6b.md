@@ -5,6 +5,7 @@ data: 2026-12-05
 autor: Daniel Martinhao
 branches:
   - feature/D04_E01
+  - feature/D04_E03
 tags:
   - commit
   - disciplina/D04
@@ -13,7 +14,7 @@ tags:
 # 17ddd6b — D4 lab 02: o stack mínimo (compose com banco, volume e healthcheck)
 
 **Data:** 2026-12-05 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D04_E01]]
+**Branches:** [[feature-D04_E01]], [[feature-D04_E03]]
 **Pais:** [[d892a13]]
 
 - infra/docker-compose.completo.yml: banco pgvector 0.8.6-pg16 + app (imagem

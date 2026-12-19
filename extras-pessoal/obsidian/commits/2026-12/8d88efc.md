@@ -5,6 +5,7 @@ data: 2026-12-04
 autor: Daniel Martinhao
 branches:
   - feature/D04_E01
+  - feature/D04_E03
 tags:
   - commit
 ---
@@ -12,7 +13,7 @@ tags:
 # 8d88efc — Regra: requirements.txt vazio nunca vai para main
 
 **Data:** 2026-12-04 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D04_E01]]
+**Branches:** [[feature-D04_E01]], [[feature-D04_E03]]
 **Pais:** [[dd0abe8]]
 
 O requirements.txt das branches de trabalho é vazio (o projeto usa uv; o

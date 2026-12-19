@@ -6,6 +6,7 @@ autor: Daniel Martinhao
 branches:
   - feature/D03_E04
   - feature/D04_E01
+  - feature/D04_E03
   - uv-setup
 tags:
   - commit
@@ -15,7 +16,7 @@ tags:
 # c50bdf3 — Executa o lab-06 da D3: comparação pareada das variantes da AO1
 
 **Data:** 2026-11-28 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
+**Branches:** [[feature-D03_E04]], [[feature-D04_E01]], [[feature-D04_E03]], [[uv-setup]]
 **Pais:** [[4c11bb3]]
 
 Preenche as duas TAREFAS do esqueleto (tabela de contingência e vetor da

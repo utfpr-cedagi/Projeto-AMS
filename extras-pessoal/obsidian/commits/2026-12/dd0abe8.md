@@ -5,6 +5,7 @@ data: 2026-12-04
 autor: Daniel Martinhao
 branches:
   - feature/D04_E01
+  - feature/D04_E03
 tags:
   - commit
   - disciplina/D04
@@ -13,7 +14,7 @@ tags:
 # dd0abe8 — D4 lab 01: o projeto AMS em container
 
 **Data:** 2026-12-04 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D04_E01]]
+**Branches:** [[feature-D04_E01]], [[feature-D04_E03]]
 **Pais:** [[2c5b5eb]]
 
 - Dockerfile (raiz): construção em dois estágios a partir do esqueleto,

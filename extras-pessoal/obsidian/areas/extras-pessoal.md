@@ -8,8 +8,9 @@ tags:
 
 Produção pessoal fora do fluxo de entrega.
 
-## Commits (7)
+## Commits (8)
 
+- 2026-12-13 [[59de43e]] — Vault: sincronizado com a AO1 da D4 (entregue no repo D4-AO1-stack)
 - 2026-12-05 [[385beba]] — Vault: sincronizado com a D4 (labs 01-03, demo 01, branches novas)
 - 2026-12-04 [[78cb226]] — Fecha a D3: status dos labs no CLAUDE.md e vault sincronizado
 - 2026-11-28 [[5c16735]] — Sincroniza o vault Obsidian com os labs 05 e 06 da D3

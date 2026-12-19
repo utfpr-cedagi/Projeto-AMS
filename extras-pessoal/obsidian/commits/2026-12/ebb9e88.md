@@ -5,6 +5,7 @@ data: 2026-12-05
 autor: Daniel Martinhao
 branches:
   - feature/D04_E01
+  - feature/D04_E03
 tags:
   - commit
   - disciplina/D04
@@ -13,7 +14,7 @@ tags:
 # ebb9e88 — D4 demo 01: registro de execução (MinIO local, bucket, idempotência, down -v)
 
 **Data:** 2026-12-05 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D04_E01]]
+**Branches:** [[feature-D04_E01]], [[feature-D04_E03]]
 **Pais:** [[3659017]]
 
 Demonstração rodada só com o serviço `objetos`, portas restritas a

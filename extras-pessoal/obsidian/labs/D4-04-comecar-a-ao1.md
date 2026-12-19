@@ -26,8 +26,9 @@ Disciplina: [[D04]] · Pasta: `D04/D4-04-comecar-a-ao1/`
 - `D04/D4-04-comecar-a-ao1/rodar-sql.py`
 - `D04/D4-04-comecar-a-ao1/vetores/`
 
-## Commits (3)
+## Commits (4)
 
+- 2026-12-13 [[2fa8c51]] — D4 AO1: registra o envio no Moodle (13/12/2026)
 - 2026-12-13 [[820da19]] — D4 AO1: arquivo de texto da entrega no Moodle (link do repositório e caminho)
 - 2026-12-13 [[12f3707]] — D4 AO1: entregue no repo utfpr-cedagi/D4-AO1-stack (ponteiro e status)
 - 2026-12-13 [[015d268]] — D4 AO1 (D4-04-comecar-a-ao1): pacote do professor extraído (sem alterações)

@@ -6,6 +6,7 @@ autor: Daniel Martinhao
 branches:
   - feature/D03_E04
   - feature/D04_E01
+  - feature/D04_E03
   - uv-setup
 tags:
   - commit
@@ -15,7 +16,7 @@ tags:
 # dc8f4b8 — Ajusta a conclusão do lab-06 ao slide 10 e às perguntas do slide 7
 
 **Data:** 2026-11-28 · **Autor:** Daniel Martinhao
-**Branches:** [[feature-D03_E04]], [[feature-D04_E01]], [[uv-setup]]
+**Branches:** [[feature-D03_E04]], [[feature-D04_E01]], [[feature-D04_E03]], [[uv-setup]]
 **Pais:** [[c50bdf3]]
 
 Deixa explícitos na frase o nível de confiança e como os casos foram
