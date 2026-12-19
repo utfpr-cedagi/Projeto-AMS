@@ -9,11 +9,12 @@ tags:
 # feature/D04_E03
 
 Nasce de [[uv-setup]] (convenção do CLAUDE.md).
-**Ponta:** [[739d758]] — D4 Lab 06: API no ar no Render, medida — concluído (2026-12-19)
-**Commits alcançáveis:** 76
+**Ponta:** [[ee9c6f5]] — Vault: sincronizado com o Lab 06 da D4 e o pacote do E4 (feature/D04_E03) (2026-12-19)
+**Commits alcançáveis:** 77
 
-## Commits só desta branch (12)
+## Commits só desta branch (13)
 
+- 2026-12-19 [[ee9c6f5]] — Vault: sincronizado com o Lab 06 da D4 e o pacote do E4 (feature/D04_E03)
 - 2026-12-19 [[739d758]] — D4 Lab 06: API no ar no Render, medida — concluído
 - 2026-12-19 [[f81511a]] — D4 E4: pacote do Lab 06 (publicar), sem alterações
 - 2026-12-18 [[5e9d700]] — D4 Lab 05: roteiro de teste manual (anotação de trabalho)

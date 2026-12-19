@@ -27,6 +27,7 @@ Disciplina: [[D04]] · Pasta: `D04/D4-07-publicar/`
 - `D04/D4-07-publicar/roteiro-teste-manual-lab06.md`
 - `D04/D4-07-publicar/saida-lab06-repo-separado.txt`
 - `D04/D4-07-publicar/saida-lab06.txt`
+- `D04/D4-07-publicar/solucao-lab-06/`
 - `D04/D4-07-publicar/teste-lab06.py`
 
 ## Commits (2)
