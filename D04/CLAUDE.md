@@ -27,6 +27,10 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
   labs do AMS (folhas e arquivos dos labs 01–05). Fica versionado na
   `feature/D04_E03` para consulta; o `/entrega` **não** o traz (remover da
   branch de entrega, como o `apoio-professor` da D03).
+- `D4-07-publicar/solucao-lab-06/` e `D4-08-custo/solucao-lab-07/` — soluções
+  do professor para os labs 06 e 07 (`Dockerfile`/`servidor.py` e `custo.md`).
+  Mesmo tratamento: versionadas na feature, **fora** da entrega (a pasta
+  `D4-07-publicar/` e a `D4-08-custo/` entram, sem a subpasta `solucao-lab-0N/`).
 
 ## Fora de `D04/` (entram à mão na entrega)
 
