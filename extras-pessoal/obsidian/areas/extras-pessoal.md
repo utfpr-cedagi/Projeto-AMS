@@ -8,8 +8,9 @@ tags:
 
 Produção pessoal fora do fluxo de entrega.
 
-## Commits (8)
+## Commits (9)
 
+- 2026-12-18 [[e007f97]] — Vault: sincronizado com os Labs 04 e 05 da D4 (feature/D04_E03)
 - 2026-12-13 [[59de43e]] — Vault: sincronizado com a AO1 da D4 (entregue no repo D4-AO1-stack)
 - 2026-12-05 [[385beba]] — Vault: sincronizado com a D4 (labs 01-03, demo 01, branches novas)
 - 2026-12-04 [[78cb226]] — Fecha a D3: status dos labs no CLAUDE.md e vault sincronizado
