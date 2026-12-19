@@ -1,0 +1,68 @@
+# docker-compose.completo.yml — solução comentada: o serviço de modelo no conjunto.
+#
+# Suba, da raiz do projeto:
+#   docker compose -f infra/docker-compose.completo.yml --env-file infra/.env up --build -d
+#
+# VÉSPERA: `docker pull ollama/ollama:0.33.2`. O download do MODELO em si
+# (qwen2.5:3b-instruct-q4_K_M, 1,9 GB, slide 24) é a tarefa do intervalo:
+#   docker compose -f infra/docker-compose.completo.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M
+# O stack sobe sem o modelo — o serviço não baixa nada na subida — e o
+# medir.py avisa quando ele ainda não está lá.
+
+name: lab04-meu-projeto      # o MESMO nome dos laboratórios 02 e 04
+
+services:
+  banco:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: projeto
+    volumes: [dados_banco:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projeto"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  modelo:
+    # Versão FIXADA na que o curso provou (0.33.2). `latest` é a promessa que
+    # quebra sozinha; atualizar versão é rodar as provas de novo.
+    image: ollama/ollama:0.33.2
+    volumes: [dados_modelo:/root/.ollama]
+    # Publicada na interface LOCAL somente: quem fala com o modelo pela rede
+    # do conjunto usa o nome do serviço; a porta publicada existe para o
+    # medir.py, que roda na sua máquina (fora do conjunto). Ligar em
+    # 127.0.0.1 evita expor o modelo para a rede da casa do aluno.
+    ports:
+      - "127.0.0.1:11434:11434"
+    healthcheck:
+      # `ollama list` só responde quando o serviço aceita trabalho — é a
+      # condição que a API espera abaixo. Não confunde "container arrancou"
+      # com "modelo pronto".
+      test: ["CMD-SHELL", "ollama list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+      # A troca local ↔ remoto é configuração, não código (slide 25). Aqui,
+      # no perfil com modelo local: origem `local` e a URL pelo NOME DO
+      # SERVIÇO — de novo o nome do serviço, e não localhost.
+      MODELO_ORIGEM: local
+      MODELO_URL: http://modelo:11434/v1
+    ports:
+      - "8000:8000"
+    depends_on:
+      banco:
+        condition: service_healthy
+      modelo:
+        condition: service_healthy
+
+volumes:
+  dados_banco:
+  dados_modelo:

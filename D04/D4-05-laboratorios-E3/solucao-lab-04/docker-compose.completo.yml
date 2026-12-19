@@ -1,0 +1,54 @@
+# docker-compose.completo.yml — o serviço da API ao lado do banco (item 4 do slide 9).
+#
+# Suba, da raiz do projeto:
+#   docker compose -f infra/docker-compose.completo.yml --env-file infra/.env up --build -d
+#
+# Mantenha o `name:` que você declarou no laboratório 02 — nome de projeto
+# deduzido da pasta é o acidente que faz um conjunto substituir o outro sem
+# ninguém perceber.
+
+name: lab04-meu-projeto      # use o MESMO nome que você deu no laboratório 02
+
+services:
+  banco:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: projeto
+    volumes: [dados_banco:/var/lib/postgresql/data]
+    healthcheck:
+      # A verificação de saúde é o que permite a condição de dependência
+      # abaixo: "o container arrancou" e "o banco aceita conexão" são
+      # acontecimentos diferentes, e quem espera o primeiro recebe o segundo
+      # como falha intermitente.
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projeto"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      # O endereço do banco usa o NOME DO SERVIÇO — `banco`, e não localhost.
+      # Dentro do container da API, localhost é o próprio container: conectar
+      # em 127.0.0.1:5432 ali dentro falha com "connection refused", e a
+      # mensagem crua do driver não diz qual endereço você confundiu. O nome
+      # do serviço vira endereço na rede do conjunto — é isso que a linha
+      # abaixo pratica (D4-E2 slide 6).
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD}@banco:5432/projeto
+    ports:
+      # A porta que o navegador e o teste consultam. Dentro da rede, a API
+      # escuta na 8000; publicar é o que a alcança de fora do conjunto.
+      - "8000:8000"
+    depends_on:
+      # A condição com verificação de saúde é o defeito número um da
+      # devolutiva (slide 4): sem ela, o conjunto sobe na máquina rápida de
+      # quem escreveu e falha na de quem corrige. "O container arrancou" e
+      # "o banco aceita conexão" são acontecimentos diferentes.
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados_banco:
