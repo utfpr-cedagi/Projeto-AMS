@@ -1,46 +1,41 @@
-# A imagem do meu projeto — Laboratório 01 (D4-E1, slides 32 e 33).
+# Dockerfile de publicação — solução comentada.
 #
-# A estrutura abaixo é a do slide 27 (construção em dois estágios). As linhas
-# marcadas com ┌ PREENCHER ┐ são as que faltam; nada mais muda.
+# É a construção em dois estágios do laboratório 01 (slide 27 do D4-E1), com
+# DUAS diferenças: entra o servidor.py, e o comando final é ELE (e não o
+# uvicorn direto) — é o servidor.py que lê a PORTA do ambiente do provedor.
 #
-# Duas regras antes de começar:
-#   1. O arquivo de exclusões (.dockerignore) se escreve ANTES da primeira
-#      construção (slide 32, item 3).
-#   2. Complete os dois blocos do primeiro estágio na ordem em que eles estão —
-#      a ordem é parte do exercício, e a folha de observação pede a conta.
-
-# ┌ PREENCHER 1 ┐ A imagem base do estágio de construção, com o nome dele
-# (a que o pacote de abertura mandou baixar na véspera):
+# O `--prefix=/instalado` do primeiro estágio e o destino `/usr/local` do
+# segundo andam juntos, e é aí que mora o erro fácil: o pip instala as
+# bibliotecas em /instalado/lib E os programas de linha de comando (o uvicorn,
+# por exemplo) em /instalado/bin. Copiar só o site-packages produz uma imagem
+# que constrói sem nenhum aviso e morre na subida com
+# "exec: uvicorn: executable file not found in $PATH". O `mkdir -p` existe
+# porque, com requirements.txt vazio, o pip não cria a pasta de destino — e o
+# COPY do segundo estágio não tem o que copiar.
 FROM python:3.12 AS construcao
-
 WORKDIR /app
-
-# ┌ PREENCHER 2 ┐ DUAS linhas, nesta ordem: copiar o arquivo de dependências
-# e, numa instrução RUN só, criar a pasta /instalado e instalar as dependências
-# nela com --prefix=/instalado (crie a pasta MESMO se o arquivo estiver vazio):
 COPY requirements.txt .
-RUN mkdir -p /instalado && pip install --prefix=/instalado -r requirements.txt
+RUN mkdir -p /instalado && pip install --no-cache-dir --prefix=/instalado -r requirements.txt
 
-# ┌ PREENCHER 3 ┐ A imagem base do estágio final (a enxuta):
 FROM python:3.12-slim
-
 WORKDIR /app
-
-# Este COPY já está pronto — ele traz as bibliotecas E os programas de linha
-# de comando que o pip instalou no primeiro estágio:
 COPY --from=construcao /instalado /usr/local
-
-# ┌ PREENCHER 4 ┐ Copiar o seu código (uma linha):
 COPY src/ ./src/
-# Laboratório 04 (D4-E3): a pasta da API ao lado do código.
 COPY api/ ./api/
-
-# ┌ PREENCHER 5 ┐ Dizer ao Python onde o seu código está (o WORKDIR é /app,
-# o código está em /app/src — uma linha ENV):
-ENV PYTHONPATH=/app/src
-
-# Laboratório 04 (D4-E3, seção 0, item 3): o comando final sobe a API.
-# SUBSTITUI o CMD do laboratório 01 (que imprimia uma linha e terminava —
-# guardado em Dockerfile.lab01). 0.0.0.0 de propósito: quem chama está fora
-# do container.
-CMD ["uvicorn", "api.principal:app", "--host", "0.0.0.0", "--port", "8000"]
+COPY servidor.py .
+# O verificador viaja na imagem porque, no perfil completo, ele PRECISA
+# rodar de DENTRO da rede: banco, objetos e modelo não publicam porta e só
+# existem pelos nomes de serviço. É o comando que a AO1, o `infra/README.md`
+# e o `MANTER-O-STACK-VIVO` mandam dar — sete lugares do material:
+#   docker compose -f infra/docker-compose.yml exec api python scripts/verifica_stack.py
+# Sem esta linha ele morre com `can't open file '/app/scripts/verifica_stack.py'`,
+# medido em 29/10/2026. No provedor a pasta não atrapalha: ninguém a chama.
+COPY scripts/ ./scripts/
+# PYTHONPATH é o que deixa o `api.principal` do servidor.py ser encontrado
+# sem instalar o pacote; PYTHONUNBUFFERED é o que faz os registros aparecerem
+# na tela do provedor assim que acontecem — e o registro de saída é o único
+# instrumento de diagnóstico de quem publica (slide 17).
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1
+EXPOSE 8000
+CMD ["python", "servidor.py"]

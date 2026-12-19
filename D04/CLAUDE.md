@@ -17,13 +17,15 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 | `D4-03-armazenamento-E2` | Demonstração 01 — armazenamento de objetos (MinIO/S3) | executada (`ebb9e88`); console web da 9001 não sobe com a imagem do pacote (causa não identificada) |
 | `D4-05-laboratorios-E3` | Lab 04 — a minha linha de base como serviço (FastAPI `/decidir` + `/health` no stack) | concluído; `teste-lab04.py` passou (`saida-lab04.txt`), folha respondida; explorações em `exploracao-lab04-*.txt`. Lab 05 — local contra remoto, medido (Ollama `qwen2.5:3b` no stack × Gemini `gemini-3.5-flash-lite`): concluído; `teste-lab05.py` passou (`saida-lab05.txt`), `medicoes-{local,api}.csv`, folha respondida; protocolo em `PROTOCOLO.md` (raiz) |
 | `D4-04-comecar-a-ao1` | AO1 — o stack sobe em um comando | pacote extraído sem alterações (`015d268`); **entregue no repo separado `utfpr-cedagi/D4-AO1-stack`** (commit `de0777f`, projeto de referência, perfil completo) — ponteiro e decisões em `ENTREGA-AO1.md` |
+| `D4-07-publicar` | Lab 06 — a minha API no ar (Render, plano gratuito, Virginia) | concluído; `teste-lab06.py` passou (`saida-lab06.txt`), folha respondida; **URL `https://d4-ams-api.onrender.com`**, testada em aba anônima. Publicado do repo separado `utfpr-cedagi/D4-AMS-api` — ponteiro e medidas em `ENTREGA-LAB06.md`; roteiro de repetição em `roteiro-teste-manual-lab06.md` |
 
 ## Fora de `D04/` (entram à mão na entrega)
 
 `infra/` (`docker-compose.completo.yml`, `docker-compose.completo.lab02.yml`,
 `docker-compose.completo.lab04.yml`, `docker-compose.leve.yml`, `.env.example` — o `.env` nunca),
 `src/ams/demo_banco.py`, `Dockerfile`, `Dockerfile.lab01`, `.dockerignore`,
-`api/` (lab 04) e `PROTOCOLO.md` (lab 05). O fluxo `/entrega` só traz `D04/` sozinho.
+`api/` (lab 04), `PROTOCOLO.md` (lab 05) e, do lab 06, `Dockerfile` (agora o de
+publicação), `Dockerfile.lab04` (o do lab 04) e `servidor.py`. O fluxo `/entrega` só traz `D04/` sozinho.
 
 ## Lições
 
@@ -90,3 +92,21 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 - **Medição da API é do autor:** a `GEMINI_API_KEY` vai só na janela do
   PowerShell dele, nunca em arquivo nem passa pelo assistente. Amostrador
   de memória pelo `Tee-Object` do PowerShell 5.1 grava UTF-16 — converter.
+- **Lab 06 em repositório separado (`utfpr-cedagi/D4-AMS-api`):** o
+  `Projeto-AMS` é público e tem `extras-pessoal/` e a história inteira; o
+  Render lê o repo todo. O repo de publicação leva só `Dockerfile`,
+  `servidor.py`, `requirements.txt`, `src/`, `api/`, `scripts/`,
+  `.dockerignore` e `.gitignore`. **Não copiar o `esqueleto/.gitignore` para o
+  `Projeto-AMS`:** ele ignora `data/` e `D[0-9]*-*/` (esconderia amostra,
+  fixtures e as pastas `D4-0N-...`). O enunciado manda `git init` — aqui não
+  serve, o repo já existe.
+- **Lab 06, `Dockerfile` da raiz agora é o de publicação:** o do lab 04 está em
+  `Dockerfile.lab04`. Sem `PORT` o `servidor.py` sobe na 8000, então o
+  compose do lab 04 continua valendo. O Render passa `PORT=10000`.
+- **Lab 06, a API não precisa de segredo:** `/decidir` usa a linha de base;
+  `BANCO_URL` é opcional e o Postgres do projeto é local (inalcançável do
+  Render). Sem ela, `/health` devolve `banco: falhou` e `pronto: false` com o
+  serviço no ar — é a resposta da pergunta 4, não defeito.
+- **Lab 06, medidas (19/12/2026):** construção até `live` 44 s; despertar
+  15 s (contra 0,27 s acordado); deploy com falha (CMD errado) não derruba a
+  versão no ar. Detalhes em `ENTREGA-LAB06.md`.
