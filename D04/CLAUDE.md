@@ -19,6 +19,8 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 | `D4-04-comecar-a-ao1` | AO1 — o stack sobe em um comando | pacote extraído sem alterações (`015d268`); **entregue no repo separado `utfpr-cedagi/D4-AO1-stack`** (commit `de0777f`, projeto de referência, perfil completo) — ponteiro e decisões em `ENTREGA-AO1.md` |
 | `D4-07-publicar` | Lab 06 — a minha API no ar (Render, plano gratuito, Virginia) | concluído; `teste-lab06.py` passou (`saida-lab06.txt`), folha respondida; **URL `https://d4-ams-api.onrender.com`**, testada em aba anônima. Publicado do repo separado `utfpr-cedagi/D4-AMS-api` — ponteiro e medidas em `ENTREGA-LAB06.md`; roteiro de repetição em `roteiro-teste-manual-lab06.md` |
 
+| `D4-08-custo` | Lab 07 — custo e ponto de equilíbrio (A gratuito, B API paga, C máquina alugada; sem híbrida, sem cache/lote, só preços da `TABELA-DE-PRECOS`) | concluído: `custo.md`, `folha-de-projecao-respondida.md`, `recomendacao.md` (modelos do pacote intactos). Carga 12.000 req/dia e utilização 33,3% são premissas do autor; equilíbrio ≈ 5.171 req/dia; API ≈ US$ 576/mês × máquina ≈ US$ 248/mês |
+
 ## Fora de `D04/` (entram à mão na entrega)
 
 `infra/` (`docker-compose.completo.yml`, `docker-compose.completo.lab02.yml`,
