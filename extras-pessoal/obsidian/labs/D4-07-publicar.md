@@ -30,8 +30,9 @@ Disciplina: [[D04]] · Pasta: `D04/D4-07-publicar/`
 - `D04/D4-07-publicar/solucao-lab-06/`
 - `D04/D4-07-publicar/teste-lab06.py`
 
-## Commits (2)
+## Commits (3)
 
+- 2026-12-19 [[3f9e08d]] — D4 soluções dos labs 06 e 07: material do professor, só na feature (fora da entrega)
 - 2026-12-19 [[739d758]] — D4 Lab 06: API no ar no Render, medida — concluído
 - 2026-12-19 [[f81511a]] — D4 E4: pacote do Lab 06 (publicar), sem alterações
 
