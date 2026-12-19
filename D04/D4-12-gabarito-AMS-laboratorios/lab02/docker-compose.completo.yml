@@ -1,0 +1,79 @@
+# docker-compose.completo.yml — gabarito do laboratório 02 (D4-E2 slides 15 e 16).
+#
+# É a solução do laboratório com DUAS coisas já resolvidas para o projeto padrão:
+#   1. o comando da `app` diz `ams.demo_banco`, e não o pacote do exemplo;
+#   2. a senha do banco tem VALOR PADRÃO escrito aqui, de modo que não há
+#      `.env` a criar nem `--env-file` a passar.
+#
+# Copie este arquivo para `infra/docker-compose.completo.yml` no repositório do
+# AMS e suba, da RAIZ do projeto — um comando, nada a editar:
+#
+#     docker compose -f infra/docker-compose.completo.yml up --build -d
+#
+# Esperado: o banco fica `healthy` e a app imprime
+# `resultado: visita numero N registrada no banco`. Veja o log dela com
+#     docker compose -f infra/docker-compose.completo.yml logs app
+#
+# Para derrubar: `... down` mantém o dado; `... down -v` apaga o volume. E o
+# `-v` é necessário quando o volume sobrou de OUTRA execução: a senha do
+# PostgreSQL só vale na primeira subida do volume, e um volume antigo recusa a
+# senha nova com uma mensagem que não fala de senha (é a aula do slide 16).
+
+# O nome declarado evita o acidente que a conferência de execução descobriu:
+# sem `name`, o Compose deduz o nome do projeto da PASTA — e os dois arquivos
+# moram em `infra/`. Subir o perfil leve depois do completo, com o mesmo nome
+# deduzido, SUBSTITUI os containers em silêncio em vez de criar um segundo
+# conjunto: você acha que trocou de perfil e continua com o stack velho de pé.
+name: lab02-completo
+
+services:
+  banco:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      # O `:-` é o valor padrão: sem `.env`, vale o que está depois dos dois
+      # pontos; com a variável definida no ambiente, ela vence. É o que faz
+      # este gabarito subir com um comando. A senha vale o que vale — é um
+      # banco que só existe nesta máquina e morre no `down -v`.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gabarito-ams-local}
+      POSTGRES_DB: projeto
+    # O volume nomeado é o que separa o dado do container: `down` destrói
+    # containers, e o dado fica; `down -v` destrói o volume, e o dado vai
+    # junto. É a diferença entre a terceira e a quarta pergunta do slide 16.
+    volumes:
+      - dados_lab02:/var/lib/postgresql/data
+    # "De pé" não é "pronto": o processo do banco existe alguns segundos antes
+    # de aceitar conexão. O pg_isready responde exatamente esta pergunta, e é
+    # ele que a condição de dependência da `app` consulta — intervalo curto e
+    # várias tentativas, porque em máquina lenta o intervalo passa de dez
+    # segundos e é exatamente aí que a dependência simples falha.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projeto"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ..
+    # O pacote do projeto padrão. (No módulo de exemplo esta linha diz
+    # `oficina.demo_banco`; a troca é de uma palavra, e é o nome do pacote.)
+    command: ["python", "-m", "ams.demo_banco"]
+    environment:
+      # `banco` é o nome do SERVIÇO, e vira o endereço na rede interna do
+      # Compose. Dentro da rede não existe localhost apontando para o banco —
+      # quem respondeu por localhost na pergunta 1 do slide 16 provavelmente
+      # publicou a porta e testou da máquina, não de dentro do container.
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD:-gabarito-ams-local}@banco:5432/projeto
+    depends_on:
+      banco:
+        # A condição é o defeito número um da devolutiva do E3: `service_started`
+        # espera o PROCESSO existir; `service_healthy` espera a verificação de
+        # saúde acima passar. Sem ela, a app sobe primeiro, a conexão recusa,
+        # e o erro aparece na máquina de quem corrige — não na sua.
+        condition: service_healthy
+    restart: "no"
+
+# A declaração do volume — o PREENCHER que a seção `volumes` do serviço cita.
+volumes:
+  dados_lab02:

@@ -1,0 +1,51 @@
+id,caminho,trecho,criado_em
+1,brutos/os-001.txt,"A vibração da bomba centrífuga subiu para 7,2 milímetros por segundo na direção horizontal.",2026-03-01
+2,brutos/os-002.txt,"A vibração da bomba centrífuga não subiu para 7,2 milímetros por segundo na direção horizontal.",2026-03-01
+3,brutos/os-003.txt,A superfície do anel giratório do ventilador está coberta de pequenos buracos de desgaste.,2026-03-02
+4,brutos/os-004.txt,A pista externa do rolamento do ventilador apresenta pitting avançado.,2026-03-02
+5,brutos/os-005.txt,A NR-12 exige proteção fixa em zona de perigo permanente.,2026-03-03
+6,brutos/os-006.txt,A norma regulamentadora de máquinas e equipamentos exige proteção fixa onde o perigo é permanente.,2026-03-03
+7,brutos/os-007.txt,O CLP da linha registrou falha intermitente na entrada digital sete.,2026-03-04
+8,brutos/os-008.txt,O controlador programável da linha registrou uma falha que aparece e some na entrada digital sete.,2026-03-04
+9,brutos/os-009.txt,Abra a válvula de alívio antes de iniciar o teste hidrostático do vaso.,2026-03-05
+10,brutos/os-010.txt,Feche a válvula de alívio antes de iniciar o teste hidrostático do vaso.,2026-03-05
+11,brutos/os-011.txt,Afrouxe os parafusos do mancal em ordem cruzada antes de remover a tampa.,2026-03-06
+12,brutos/os-012.txt,Aperte os parafusos do mancal em ordem cruzada antes de remover a tampa.,2026-03-06
+13,brutos/os-013.txt,A análise de óleo do redutor detectou partículas metálicas em excesso.,2026-03-07
+14,brutos/os-014.txt,A análise de óleo do redutor não detectou partículas metálicas em excesso.,2026-03-07
+15,brutos/os-015.txt,Há folga radial visível no eixo do ventilador principal.,2026-03-08
+16,brutos/os-016.txt,Não há folga radial visível no eixo do ventilador principal.,2026-03-08
+17,brutos/os-017.txt,O compressor parafuso está operando com temperatura de descarga acima da nominal.,2026-03-09
+18,brutos/os-018.txt,O compressor parafuso não está operando com temperatura de descarga acima da nominal.,2026-03-09
+19,brutos/os-019.txt,A ordem de serviço preventiva do mês foi concluída dentro do prazo.,2026-03-10
+20,brutos/os-020.txt,A ordem de serviço preventiva do mês não foi concluída dentro do prazo.,2026-03-10
+21,brutos/os-021.txt,O termômetro infravermelho registrou 88 graus no mancal do lado do acoplamento.,2026-03-11
+22,brutos/os-022.txt,O desbalanceamento do rotor ficou evidente depois da troca das palhetas.,2026-03-11
+23,brutos/os-023.txt,O kit de manutenção do trocador de calor chegou incompleto ao almoxarifado.,2026-03-12
+24,brutos/os-024.txt,Suba a pressão do sistema lentamente até o valor nominal de operação.,2026-03-12
+25,brutos/os-025.txt,Bloqueie e etiquete a chave geral antes de qualquer intervenção na máquina.,2026-03-13
+26,brutos/os-026.txt,O guarda-corpo da plataforma elevatória foi inspecionado nesta segunda.,2026-03-13
+27,brutos/os-027.txt,O motor elétrico principal puxa corrente acima da placa em partida direta.,2026-03-14
+28,brutos/os-028.txt,O termopar do reator está com leitura errática e precisa de troca.,2026-03-14
+29,brutos/os-029.txt,A malha de controle de temperatura do forno está oscilando além da banda permitida.,2026-03-15
+30,brutos/os-030.txt,A correia plana da linha de transporte foi tensionada corretamente na última parada.,2026-03-15
+31,brutos/os-031.txt,A válvula de controle direcional travou na posição central duas vezes no turno.,2026-03-16
+32,brutos/os-032.txt,A linha de ar comprimido do setor perde três bar entre o compressor e o consumo mais distante.,2026-03-16
+33,brutos/os-033.txt,O bico da injetora número três foi trocado por desgaste de erosão.,2026-03-17
+34,brutos/os-034.txt,O robô de retirada de peças está com a garra desalinhada em milímetro e meio.,2026-03-17
+35,brutos/os-035.txt,O forno de recozimento atingiu a temperatura dos patamares no tempo previsto.,2026-03-18
+36,brutos/os-036.txt,O secador de membrana do laboratório mantém orvalho de menos quarenta graus.,2026-03-18
+37,brutos/os-037.txt,O sistema de aterramento do galpão novo está com medição pendente do laudo.,2026-03-19
+38,brutos/os-038.txt,O hidrante da doca dois está obstruído com resíduos de embalagem.,2026-03-19
+39,brutos/os-039.txt,O tempo médio entre falhas das bombas do setor subiu para quatrocentas horas.,2026-03-20
+40,brutos/os-040.txt,O estudo de causa raiz da falha do agitador não gerou ações de melhoria.,2026-03-20
+41,brutos/os-041.txt,A peça piloto do lote sete reprovou na dureza e foi seccionada para análise metalográfica.,2026-03-21
+42,brutos/os-042.txt,A radiografia das soldas do duto foi aprovada sem reprovação no primeiro filme.,2026-03-21
+43,brutos/os-043.txt,O motor de indução do exaustor tem mancal dianteiro com temperatura em tendência de alta.,2026-03-22
+44,brutos/os-044.txt,O alinhamento correto do pino de centralização do acoplamento elimina a vibração de pico.,2026-03-22
+45,brutos/os-045.txt,A tensão da correia plana do ventilador de sopro foi medida com medidor de frequência.,2026-03-23
+46,brutos/os-046.txt,Os rolos de carga da esteira dois foram trocados em lote na última parada.,2026-03-23
+47,brutos/os-047.txt,A janela de parada da linha de acabamento foi encurtada de oito para seis horas.,2026-03-24
+48,brutos/os-048.txt,O guindaste do pátio precisa de anotação de responsabilidade técnica válida antes da operação.,2026-03-24
+49,brutos/os-049.txt,O supervisor de manutenção aprovou a prorrogação da ordem em quatro horas.,2026-03-25
+50,brutos/os-050.txt,O treinamento de análise de falhas para os técnicos ocorre na próxima semana.,2026-03-25

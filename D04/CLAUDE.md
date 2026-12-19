@@ -21,6 +21,13 @@ produção própria (mesma decisão da D03); o que é próprio está nomeado
 
 | `D4-08-custo` | Lab 07 — custo e ponto de equilíbrio (A gratuito, B API paga, C máquina alugada; sem híbrida, sem cache/lote, só preços da `TABELA-DE-PRECOS`) | concluído: `custo.md`, `folha-de-projecao-respondida.md`, `recomendacao.md` (modelos do pacote intactos). Carga 12.000 req/dia e utilização 33,3% são premissas do autor; equilíbrio ≈ 5.171 req/dia; API ≈ US$ 576/mês × máquina ≈ US$ 248/mês |
 
+## Só na feature (não vão para a entrega)
+
+- `D4-12-gabarito-AMS-laboratorios/` — material do professor com a solução dos
+  labs do AMS (folhas e arquivos dos labs 01–05). Fica versionado na
+  `feature/D04_E03` para consulta; o `/entrega` **não** o traz (remover da
+  branch de entrega, como o `apoio-professor` da D03).
+
 ## Fora de `D04/` (entram à mão na entrega)
 
 `infra/` (`docker-compose.completo.yml`, `docker-compose.completo.lab02.yml`,

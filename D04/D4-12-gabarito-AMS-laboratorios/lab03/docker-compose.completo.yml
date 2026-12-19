@@ -1,0 +1,77 @@
+# docker-compose.completo.yml — gabarito do laboratório 03 (D4-E2 slides 41 e 42).
+#
+# É O MESMO ARQUIVO DO LABORATÓRIO 02 COM UMA LINHA A MAIS: a que publica a
+# porta do banco. Ela está marcada abaixo com `← a linha do laboratório 03`.
+#
+# Por que ela é necessária aqui e não lá: no laboratório 02 quem fala com o
+# banco é a `app`, que está DENTRO do conjunto e o alcança pelo nome do
+# serviço. No laboratório 03 quem fala com o banco é o `rodar-sql.py` e o
+# `teste-lab03.py`, que rodam na SUA MÁQUINA — fora do conjunto. Sem a porta
+# publicada, nenhum dos dois chega ao banco, e a mensagem que aparece fala de
+# nome que não resolve, não de porta que falta.
+#
+# Copie este arquivo para `infra/docker-compose.completo.yml` no repositório do
+# AMS (ele toma o lugar do que veio do lab02/ deste gabarito) e suba, da RAIZ
+# do projeto — um comando, nada a editar:
+#
+#     docker compose -f infra/docker-compose.completo.yml up --build -d
+#
+# Depois, da pasta onde você descompactou este pacote:
+#
+#     set BANCO_URL=postgresql://postgres:gabarito-ams-local@localhost:5432/projeto
+#     python lab03/rodar-sql.py lab03/01-criar-a-tabela.sql
+#     python lab03/rodar-sql.py lab03/carregar.sql
+#     python lab03/rodar-sql.py lab03/02-indexar-e-buscar.sql
+#     python teste-lab03.py          (o teste vem no pacote D4-02)
+#
+# (no PowerShell, `$env:BANCO_URL = "postgresql://…"`; no Git Bash, `export`.)
+#
+# Para derrubar: `... down` mantém o dado; `... down -v` apaga o volume. E o
+# `-v` é necessário quando o volume sobrou de OUTRA execução: a senha do
+# PostgreSQL só vale na primeira subida do volume, e um volume antigo recusa a
+# senha nova com uma mensagem que não fala de senha (é a aula do slide 16).
+
+# O nome é o MESMO do lab02: subir este arquivo ATUALIZA aquele conjunto em vez
+# de criar um segundo. É o que se quer — é o mesmo banco, agora alcançável.
+name: lab02-completo
+
+services:
+  banco:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      # O `:-` é o valor padrão: sem `.env`, vale o que está depois dos dois
+      # pontos; com a variável definida no ambiente, ela vence. A senha vale o
+      # que vale — é um banco que só existe nesta máquina e morre no `down -v`.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gabarito-ams-local}
+      POSTGRES_DB: projeto
+    # ← a linha do laboratório 03. O `127.0.0.1:` na frente é a parte que mais
+    # importa: sem ele, o banco fica exposto para a rede da casa do aluno.
+    ports: ["127.0.0.1:5432:5432"]
+    # O volume nomeado é o que separa o dado do container: `down` destrói
+    # containers, e o dado fica; `down -v` destrói o volume, e o dado vai
+    # junto. É a diferença entre a terceira e a quarta pergunta do slide 16.
+    volumes:
+      - dados_lab02:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d projeto"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ..
+    command: ["python", "-m", "ams.demo_banco"]
+    environment:
+      # `banco` é o nome do SERVIÇO: continua sendo assim para quem fala de
+      # DENTRO do conjunto. A porta publicada acima não muda nada aqui — ela
+      # existe para quem fala de fora.
+      BANCO_URL: postgresql://postgres:${POSTGRES_PASSWORD:-gabarito-ams-local}@banco:5432/projeto
+    depends_on:
+      banco:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  dados_lab02:

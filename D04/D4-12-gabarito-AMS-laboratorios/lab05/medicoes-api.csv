@@ -1,0 +1,24 @@
+# origem: api | medido em: 2026-09-22T01:51:19-03:00
+# protocolo: unidade=tokens | latencia inclui: só a chamada, validação da entrada | percentis=interpolado | premissa=1 chamada por vez
+pergunta,origem,modelo,latencia_ms,tamanho_resposta,momento
+P01,api,gemini-3.5-flash-lite,1014,222,2026-09-22T01:50:14-03:00
+P02,api,gemini-3.5-flash-lite,1000,131,2026-09-22T01:50:17-03:00
+P03,api,gemini-3.5-flash-lite,843,293,2026-09-22T01:50:20-03:00
+P04,api,gemini-3.5-flash-lite,2125,221,2026-09-22T01:50:23-03:00
+P05,api,gemini-3.5-flash-lite,703,80,2026-09-22T01:50:27-03:00
+P06,api,gemini-3.5-flash-lite,953,236,2026-09-22T01:50:30-03:00
+P07,api,gemini-3.5-flash-lite,828,116,2026-09-22T01:50:33-03:00
+P08,api,gemini-3.5-flash-lite,921,115,2026-09-22T01:50:36-03:00
+P09,api,gemini-3.5-flash-lite,968,314,2026-09-22T01:50:39-03:00
+P10,api,gemini-3.5-flash-lite,875,245,2026-09-22T01:50:42-03:00
+P11,api,gemini-3.5-flash-lite,733,208,2026-09-22T01:50:45-03:00
+P12,api,gemini-3.5-flash-lite,1514,262,2026-09-22T01:50:47-03:00
+P13,api,gemini-3.5-flash-lite,1014,137,2026-09-22T01:50:51-03:00
+P14,api,gemini-3.5-flash-lite,828,103,2026-09-22T01:50:54-03:00
+P15,api,gemini-3.5-flash-lite,1235,197,2026-09-22T01:50:57-03:00
+P16,api,gemini-3.5-flash-lite,906,213,2026-09-22T01:51:00-03:00
+P17,api,gemini-3.5-flash-lite,2328,159,2026-09-22T01:51:03-03:00
+P18,api,gemini-3.5-flash-lite,3281,269,2026-09-22T01:51:07-03:00
+P19,api,gemini-3.5-flash-lite,3110,81,2026-09-22T01:51:12-03:00
+P20,api,gemini-3.5-flash-lite,1311,214,2026-09-22T01:51:18-03:00
+# p50=984.0 ms | p95=3118.6 ms | definicao=interpolado
